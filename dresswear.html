@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dopplr Dresswear - 360° try-on for dresses</title>
+<meta name="description" content="A 360° try-on on every dress page. She picks her shape, build and height and sees the dress on a body like hers: why it suits her and where the hem lands. No photos, no camera." />
+<link rel="canonical" href="https://dopplr.digital/dresswear" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Dopplr" />
+<meta property="og:title" content="Dopplr Dresswear - See every dress on her body" />
+<meta property="og:description" content="A 360° try-on on every dress page, built from your catalog photos. No photos of the shopper, no camera." />
+<meta property="og:url" content="https://dopplr.digital/dresswear" />
+<meta property="og:image" content="https://dopplr.digital/public/assets/og/dopplr-og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "url": "https://dopplr.digital/dresswear", "name": "Dopplr Dresswear", "isPartOf": {"@id": "https://dopplr.digital/#website"}, "about": {"@id": "https://dopplr.digital/#software"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dopplr", "item": "https://dopplr.digital/"}, {"@type": "ListItem", "position": 2, "name": "Dresswear", "item": "https://dopplr.digital/dresswear"}]}
+</script>
+<link rel="icon" href="public/assets/logos/dopplr-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="public/css/site.css" />
+<style>
+/* Dresswear, Dec 2026 revamp: the 360° try-on. Shared chrome comes from site.css; tokens only. */
+.hero { padding-block: var(--space-xl) var(--space-2xl); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
+.hero h1 { font-size: var(--text-display-s); max-width: 13ch; }
+.hero h1 em { font-style: normal; color: var(--color-accent-text); }
+.hero .subhead { margin-top: var(--space-lg); max-width: 46ch; }
+.hero .cta-row { margin-top: var(--space-xl); }
+
+/* the shopper's view: real screenshots of the Dopplr fit viewer */
+.ui-phone { width: min(340px, 82vw); margin-inline: auto; aspect-ratio: 430 / 900; border-radius: 40px; padding: 10px; background: var(--color-ink); }
+.ui-phone img { display: block; width: 100%; height: 100%; border-radius: 30px; object-fit: cover; object-position: top; background: var(--color-paper-3); }
+.ui-note { margin-top: var(--space-sm); text-align: center; font-size: var(--text-xs); color: var(--color-muted); }
+@media (max-width: 60rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+}
+
+/* two questions: a split pair */
+.qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+.q { padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper); border: 1px solid var(--color-rule-2); }
+.q h3 { font-size: var(--text-section); line-height: 1.05; letter-spacing: var(--tracking-display); }
+.q .who { margin-top: var(--space-sm); font-weight: var(--weight-mid); color: var(--color-accent-text); }
+.q ul { list-style: none; margin: var(--space-lg) 0 0; padding: 0; border-top: 1px solid var(--color-rule-2); }
+.q li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-rule-2); color: var(--color-ink-2); }
+.qs-foot { margin-top: var(--space-xl); max-width: 60ch; font-size: var(--text-lead); color: var(--color-ink); }
+@media (max-width: 60rem) { .qs { grid-template-columns: minmax(0, 1fr); } }
+
+/* a session: three steps across */
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); counter-reset: flow; }
+.flow > li { counter-increment: flow; padding-top: var(--space-lg); border-top: 1px solid var(--color-ink); }
+.flow > li::before { content: counter(flow); display: block; margin-bottom: var(--space-lg); font: var(--display-weight) var(--text-display-s)/1 var(--font-display); letter-spacing: -0.04em; color: var(--color-accent-text); }
+.flow h3 { font-size: var(--text-title); }
+.flow > li { display: flex; flex-direction: column; }
+.flow .shot { margin-top: auto; width: min(260px, 100%); aspect-ratio: 430 / 900; border-radius: 28px; padding: 7px; background: var(--color-ink); }
+.flow .shot img { display: block; width: 100%; height: 100%; border-radius: 22px; object-fit: cover; object-position: top; }
+.flow p { margin: var(--space-sm) 0 var(--space-lg); color: var(--color-ink-2); max-width: 42ch; }
+@media (max-width: 60rem) { .flow { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xl); } }
+
+/* on her body: heights row and shapes row */
+.bodies { display: grid; gap: var(--space-3xl); }
+.wrap.wrap-wide { max-width: 1440px; }
+.brow-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-md); }
+.brow h3 { font-size: var(--text-title); }
+.brow-head p { margin-top: var(--space-xs); color: var(--color-ink-2); max-width: 60ch; }
+.tt-ctl { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); }
+.tt-ctl button { min-height: 40px; padding: 0 var(--space-md); border: 1px solid var(--color-rule-2); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font: inherit; cursor: pointer; }
+.tt-ctl button:hover { border-color: var(--color-ink); }
+.tt-ctl button:focus-visible, .tt:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.tts { list-style: none; margin: var(--space-lg) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+.tts--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1120px; margin-inline: auto; }
+.tts figure { margin: 0; }
+.tt { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: var(--radius-media); overflow: hidden; background: var(--color-paper-3); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.tt.drag { cursor: grabbing; }
+.tt canvas, .tt img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.tts figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.tts figcaption b { display: block; color: var(--color-ink); font-weight: var(--weight-mid); font-size: var(--text-md); }
+@media (max-width: 60rem) { .tts, .tts--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); } }
+
+/* playground: the shopper's fit flow in a phone frame */
+.pg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3xl); align-items: center; }
+.pg-phone { width: min(340px, 86vw); aspect-ratio: 9 / 18.5; border-radius: 40px; padding: 10px; background: var(--color-ink); }
+.pg-screen { position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: #fff; }
+.pg-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pg-poster { position: absolute; inset: 0; border: 0; padding: 0; cursor: pointer; background: var(--color-paper-3); display: block; width: 100%; }
+.pg-poster img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.pg-launch { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); white-space: nowrap; background: var(--color-paper); color: var(--color-ink); border-radius: var(--radius-pill); padding: 12px 22px; font-weight: var(--weight-mid); }
+.pg-side h2 { max-width: 16ch; }
+.pg-side p { margin-top: var(--space-md); color: var(--color-ink-2); max-width: 46ch; }
+.picker { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-lg); }
+.picker button { min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-rule-2); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font: var(--weight-mid) var(--text-sm)/1 var(--font-body); cursor: pointer; }
+.picker button[aria-pressed="true"] { background: var(--color-paper-3); border-color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
+.picker button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (max-width: 60rem) { .pg { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+
+/* for your team: rows */
+.gets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); border-top: 1px solid var(--color-rule-2); }
+.gets li { padding: var(--space-xl) 0; border-bottom: 1px solid var(--color-rule-2); }
+.gets h3 { font-size: var(--text-title); }
+.gets p { margin-top: var(--space-xs); color: var(--color-ink-2); max-width: 48ch; }
+@media (max-width: 60rem) { .gets { grid-template-columns: minmax(0, 1fr); } }
+
+/* start: what you send, the price */
+.start-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: start; }
+.send { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule-2); }
+.send li { display: flex; gap: var(--space-md); padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule-2); }
+.send li svg { flex: none; margin-top: 3px; color: var(--color-accent-text); }
+.price { margin-top: var(--space-xl); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.price .amt { font: var(--display-weight) var(--text-section)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.price .amt small { font-size: var(--text-md); font-weight: var(--weight-mid); letter-spacing: 0; color: var(--color-ink-2); margin-left: var(--space-xs); }
+.price p { margin-top: var(--space-sm); color: var(--color-ink-2); }
+.price .cta-row { margin-top: var(--space-lg); }
+@media (max-width: 60rem) { .start-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* found in AI chat: the shopper's question and what Dopplr writes for each dress */
+.ai { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: start; }
+.ai-chat { display: grid; gap: var(--space-md); }
+.bubble { padding: var(--space-md) var(--space-lg); border-radius: 22px; max-width: 34ch; line-height: 1.45; }
+.bubble.me { justify-self: end; background: var(--color-ink); color: var(--color-paper); border-bottom-right-radius: 6px; }
+.bubble.bot { background: var(--color-paper); border: 1px solid var(--color-rule-2); border-bottom-left-radius: 6px; color: var(--color-ink-2); }
+.bubble.bot b { color: var(--color-ink); font-weight: var(--weight-mid); }
+.ai-label { font-size: var(--text-xs); color: var(--color-muted); letter-spacing: .04em; text-transform: uppercase; }
+.meta { border-radius: var(--radius-card); background: var(--color-paper); border: 1px solid var(--color-rule-2); padding: var(--space-xl); }
+.meta h3 { font-size: var(--text-title); }
+.meta .sub { margin-top: var(--space-xs); color: var(--color-ink-2); }
+.meta dl { margin: var(--space-lg) 0 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); border-top: 1px solid var(--color-rule-2); }
+.meta dt, .meta dd { margin: 0; padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-rule-2); }
+.meta dt { padding-right: var(--space-lg); font-weight: var(--weight-mid); color: var(--color-ink); }
+.meta dd { color: var(--color-ink-2); }
+.meta .on-top { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.ai-foot { margin-top: var(--space-2xl); max-width: 62ch; font-size: var(--text-lead); color: var(--color-ink); }
+@media (max-width: 60rem) { .ai { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); } .meta dl { grid-template-columns: minmax(0, 1fr); } .meta dt { border-bottom: 0; padding-bottom: 0; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Dopplr home"><img src="public/assets/logos/dopplr-mark.png" alt="" width="54" height="42" />dopplr</a>
+    <div class="nav-links" id="nav-links">
+      <a href="dresswear.html" aria-current="page">Dresswear</a>
+      <a href="innerwear.html">Innerwear</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="results.html">Results</a>
+      <a href="faq.html">FAQ</a>
+      <a href="expert-corner.html">Expert corner</a>
+      <a class="m-only" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>See every dress on <em>her</em> body before she buys.</h1>
+        <p class="subhead">Dopplr puts a 360° try-on on your dress pages. She picks her shape, build and height, and the dress turns on a body like hers, with why the cut suits her and where the hem lands at her height.</p>
+        <div class="cta-row">
+          <a class="btn btn-accent" href="https://dopplr-brand-demos.pages.dev/dopplr/?p=daisy" target="_blank" rel="noopener" data-cta="Try it on">Try it on</a>
+          <a class="btn btn-ghost" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+        </div>
+        <ul class="support">
+          <li>No photos, no camera.</li>
+          <li>Built from your catalog photos.</li>
+          <li>Dresswear is our flagship product.</li>
+        </ul>
+      </div>
+
+      <div id="viewer">
+        <div class="ui-phone"><img src="public/assets/ui/fit_result.webp" alt="The Dopplr try-on on a phone: the strapless maxi on a pear-shaped, 5 foot 10 body, with why it suits her and where the hem lands" width="430" height="900" /></div>
+        <p class="ui-note">The Dopplr try-on on a product page today.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-band" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Two questions decide every dress.</h2>
+        <p>A size chart answers neither. In a store, a mirror answered both. Online, nothing does, so she orders two and sends one back.</p>
+      </div>
+      <div class="qs">
+        <div class="q">
+          <h3>Will it fit me?</h3>
+          <p class="who">Try-on answers it.</p>
+          <ul>
+            <li>Where the hem lands at her height</li>
+            <li>How the bodice sits on her bust and waist</li>
+            <li>Where the skirt flares on her hips</li>
+            <li>How it looks from every side</li>
+          </ul>
+        </div>
+        <div class="q">
+          <h3>Will it suit me?</h3>
+          <p class="who">Her shape answers it.</p>
+          <ul>
+            <li>What the cut does for her shape</li>
+            <li>Whether the length works at her height</li>
+            <li>Whether she will need heels with it</li>
+            <li>The dress on a body like hers, not the model’s</li>
+          </ul>
+        </div>
+      </div>
+      <p class="qs-foot">Dopplr answers both on the dress she is looking at, in under a minute.</p>
+    </div>
+  </section>
+
+  <section class="section" id="session">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Three taps, under a minute.</h2>
+      </div>
+      <ol class="flow">
+        <li><h3>She picks her shape</h3><p>Pear, hourglass, rectangle or apple. The model on screen changes as she taps, so she can see which one looks like her.</p><div class="shot"><img src="public/assets/ui/fit_shape.webp" alt="The try-on asks for her body shape; the dress turns to a pear-shaped body" width="430" height="900" loading="lazy" /></div></li>
+        <li><h3>Then her build</h3><p>Slim, regular or curvy. No measuring tape and no photo. The dress changes with every tap.</p><div class="shot"><img src="public/assets/ui/fit_build.webp" alt="The try-on asks for her build: slim, regular or curvy" width="430" height="900" loading="lazy" /></div></li>
+        <li><h3>And her height</h3><p>Then she sees her fit: the dress turning on a body like hers, why the cut suits her shape and where the hem lands.</p><div class="shot"><img src="public/assets/ui/fit_height.webp" alt="The try-on asks for her height; at 5 foot 9 to 5 foot 11 the hem sits above the ankle with heels on show" width="430" height="900" loading="lazy" /></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="bodies">
+    <div class="wrap wrap-wide">
+      <div class="section-head section-head--split">
+        <h2>The same dress, on her.</h2>
+        <p>Every dress is shot on one model. Dopplr renders it on the shopper’s height and shape, so the answer is about her body, not the model’s.</p>
+      </div>
+      <div class="bodies">
+        <div class="brow">
+          <div class="brow-head"><div><h3>Four body shapes</h3><p>Shown on our fullest body. The bandeau, the drape and the mermaid flare all move with her shape.</p></div><div class="tt-ctl"><span>Drag any figure to turn them all.</span><button type="button" data-g="shape" aria-pressed="true">Pause</button></div></div>
+          <ul class="tts" data-g="shape"><li><figure><div class="tt" data-k="pear_22_170" tabindex="0" role="img" aria-label="The strapless maxi on a pear-shaped body. Drag to turn."><canvas width="720" height="1280"></canvas></div><figcaption><b>Pear</b>The flare starts lower</figcaption></figure></li><li><figure><div class="tt" data-k="hourglass_22_170" tabindex="0" role="img" aria-label="The strapless maxi on an hourglass-shaped body. Drag to turn."><canvas width="720" height="1280"></canvas></div><figcaption><b>Hourglass</b>Follows the waist</figcaption></figure></li><li><figure><div class="tt" data-k="rectangle_22_170" tabindex="0" role="img" aria-label="The strapless maxi on a rectangle-shaped body. Drag to turn."><canvas width="720" height="1280"></canvas></div><figcaption><b>Rectangle</b>The drape adds shape</figcaption></figure></li><li><figure><div class="tt" data-k="apple_22_170" tabindex="0" role="img" aria-label="The strapless maxi on an apple-shaped body. Drag to turn."><canvas width="720" height="1280"></canvas></div><figcaption><b>Apple</b>Ease over the middle</figcaption></figure></li></ul>
+        </div>
+        <div class="brow">
+          <div class="brow-head"><div><h3>Three heights, one size</h3><p>On her it pools. On her it grazes the floor. On her it ends at the ankle.</p></div><div class="tt-ctl"><span>Drag any figure to turn them all.</span><button type="button" data-g="hem" aria-pressed="true">Pause</button></div></div>
+          <ul class="tts tts--3" data-g="hem"><li><figure><div class="tt" data-k="hourglass_16" tabindex="0" role="img" aria-label="The strapless maxi on a 5 foot 4 shopper: the hem pools on the floor. Drag to turn."><img src="public/assets/dress2/hourglass_16_163.webp" alt="" width="540" height="960" loading="lazy" /><canvas width="720" height="1280"></canvas></div><figcaption><b>5'4"</b>Pools on the floor</figcaption></figure></li><li><figure><div class="tt" data-k="hourglass_16_170" tabindex="0" role="img" aria-label="The strapless maxi on a 5 foot 7 shopper: the hem grazes the floor. Drag to turn."><img src="public/assets/dress2/hourglass_16_170.webp" alt="" width="540" height="960" loading="lazy" /><canvas width="720" height="1280"></canvas></div><figcaption><b>5'7"</b>Grazes the floor</figcaption></figure></li><li><figure><div class="tt" data-k="hourglass_16_178" tabindex="0" role="img" aria-label="The strapless maxi on a 5 foot 10 shopper: the hem ends at the ankle. Drag to turn."><img src="public/assets/dress2/hourglass_16_178.webp" alt="" width="540" height="960" loading="lazy" /><canvas width="720" height="1280"></canvas></div><figcaption><b>5'10"</b>Ends at the ankle</figcaption></figure></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-band" id="playground">
+    <div class="wrap pg">
+      <div class="pg-side">
+        <h2>Spin it yourself.</h2>
+        <p>This is the shopper’s try-on. Pick a body shape, a build and a height, then drag to turn her. Every combination is a real turntable of the same dress.</p>
+        <div class="picker" id="pg-dress" role="group" aria-label="Dress">
+          <button type="button" data-p="gwynne" aria-pressed="true">Strapless maxi</button>
+          <button type="button" data-p="elora" aria-pressed="false">Belted shirt midi</button>
+        </div>
+      </div>
+      <div class="pg-phone">
+        <div class="pg-screen">
+          <iframe id="pg-frame" title="Dopplr try-on playground: pick a body shape, build and height and spin the dress" loading="lazy" allow="fullscreen"></iframe>
+          <button class="pg-poster" id="pg-start" type="button">
+            <img src="public/assets/dress2/rectangle_16_170.webp" alt="" width="540" height="960" loading="lazy" />
+            <span class="pg-launch">Try it on her body</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-band" id="found">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Found where she starts: in the chat.</h2>
+        <p>More shoppers now start in ChatGPT, not a search bar, and they start by describing themselves. The AI recommends the dresses whose pages can answer that.</p>
+      </div>
+      <div class="ai">
+        <div class="ai-chat" aria-label="An example shopper conversation with an AI assistant">
+          <p class="ai-label">How she shops now</p>
+          <p class="bubble me">I’m 160 cm, pear-shaped, and need a dress for a beach wedding in March.</p>
+          <p class="bubble bot">For a pear shape at 160 cm, look for a fitted bodice with a skirt that flares from the hip, at a length that won’t drag in sand. <b>This one suits pear shapes, and at 160 cm the hem lands just above the ankle…</b></p>
+          <p class="ai-label">It can only say that if the dress page says it.</p>
+        </div>
+        <div class="meta">
+          <h3>Dopplr shows it, and writes it down.</h3>
+          <p class="sub">For every dress, on top of your size and fit data:</p>
+          <dl>
+            <dt>Who it suits</dt><dd>Which body shapes and builds the cut works for, and why</dd>
+            <dt>Where the hem lands</dt><dd>At every height: pools, grazes the floor, ends at the ankle</dd>
+            <dt>What it’s for</dt><dd>The occasions, seasons and settings it is right for</dd>
+            <dt>How it looks on her</dt><dd>360° personalised catalog images on bodies, heights and sizes like hers</dd>
+          </dl>
+          <p class="on-top">Written as structured product data on your pages, so AI assistants and search can read it.</p>
+        </div>
+      </div>
+      <p class="ai-foot">The same page gives her confidence on your site and gets your dresses discovered before she arrives.</p>
+    </div>
+  </section>
+
+  <section class="section" id="team">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What your team gets.</h2>
+      </div>
+      <ul class="gets">
+        <li><h3>Fewer fit and length returns</h3><p>She knows the length and the size on her body before she orders, so there is less reason to buy two and return one.</p></li>
+        <li><h3>Every dress on her body</h3><p>Four shapes, three builds and three heights for every SKU, built from the photos you already shoot.</p></li>
+        <li><h3>Why it suits her, in plain words</h3><p>Each result tells her what the cut does for her shape and where the hem lands, written for that dress.</p></li>
+        <li><h3>Who is shopping each dress</h3><p>The shapes, builds and heights shoppers pick for every SKU, so merchandising and design see who a dress is for and why it comes back.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <div class="wrap start-grid">
+      <div class="section-head" style="margin:0">
+        <h2>Start with the photos you already have.</h2>
+        <p>No 3D files and no new photoshoot. We build every dress from your catalog photos and charts.</p>
+      </div>
+      <div>
+        <ul class="send">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Catalog photos for each dress: front, back and side</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The model’s height and the size she wears</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Size and length charts, including petite and tall if you sell them</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A product page on Shopify, Salesforce Commerce Cloud or similar</span></li>
+        </ul>
+        <div class="price">
+          <div class="amt">$50<small>per SKU, 2-month trial</small></div>
+          <p>Start with a 2-month trial on the styles you pick, at $50 per SKU. Then pick a yearly bracket: up to 50 SKUs for $2,500, 100 for $5,000, 250 for $11,250 or 500 for $20,000, paid per drop as each batch goes live. Over 500 is custom. <a href="pricing.html">See pricing</a>.</p>
+          <div class="cta-row">
+            <a class="btn btn-accent" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+            <a class="btn btn-ghost" href="pricing.html">See pricing</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div class="contact-inner">
+          <div>
+            <h2>Talk to us.</h2>
+            <p>Want to see the try-on on your own dress, or run a security review? Book a call, or send us a note.</p>
+          </div>
+          <dl class="cmeta">
+            <div class="row"><dt class="k">US support and sales</dt><dd class="v">Monday to Friday, 9:00am to 6:00pm ET</dd></div>
+            <div class="row"><dt class="k">Email</dt><dd class="v"><a href="mailto:sresht@highstreet3d.co">sresht@highstreet3d.co</a></dd></div>
+            <div class="row"><dt class="k">Presence</dt><dd class="v">US HQ, Edison, NJ</dd></div>
+            <div class="cbook"><a class="btn btn-accent" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a call</a></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="Dopplr home"><img src="public/assets/logos/dopplr-mark.png" alt="" width="54" height="42" />dopplr</a>
+      <p>Category-specific try-on for innerwear and dresswear: measurements only, no photos, no camera.</p>
+      <div class="foot-backers">
+        <img src="public/assets/logos/cornerstone.png" alt="Cornerstone Ventures" width="1200" height="600" loading="lazy" />
+        <img src="public/assets/logos/batvc.jpg" alt="BAT VC" width="200" height="200" loading="lazy" />
+        <img src="public/assets/logos/flipkart.svg" alt="Flipkart Ventures" width="1200" height="800" loading="lazy" />
+        <img src="public/assets/logos/fef.png" alt="Fashion Entrepreneur Fund" width="300" height="168" loading="lazy" />
+      </div>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Categories</h3>
+      <a href="dresswear.html">Dresswear</a>
+      <a href="innerwear.html">Innerwear</a>
+      <a href="compare.html">Dopplr vs AI try-on</a>
+      <a href="hem-length-by-height.html">Guide: hem length by height</a>
+      <a href="dress-body-shapes.html">Guide: dresses on body shapes</a>
+      <a href="expert-corner.html">Expert corner</a>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Company</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="results.html">Results</a>
+      <a href="faq.html">FAQ</a>
+      <a href="security.html">Security &amp; Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="studios.html">For studios</a>
+      <a href="partners.html">Partners</a>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Get started</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>Highstreet 3D, Inc., a Delaware C-Corp. US HQ Edison, NJ, and Bengaluru, IN.</span>
+    <span>© 2026 Dopplr</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Turntables: 60 frames in 6 sprite sheets (5 x 2 frames of 720 x 1280 each), the same renders as the playground.
+  // Each group (shapes, heights) turns together; dragging one figure turns the whole group. Sheets load near the viewport.
+  var N=60, SPS=N/8, groups={}, still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".tts").forEach(function(ul){
+    var g={f:0,on:!still,vis:false,tiles:[],btn:document.querySelector('.tt-ctl button[data-g="'+ul.dataset.g+'"]')}; groups[ul.dataset.g]=g;
+    function setOn(v){ g.on=v; if(g.btn){ g.btn.textContent=v?"Pause":"Spin"; g.btn.setAttribute("aria-pressed",String(v)); } }
+    setOn(g.on); if(g.btn) g.btn.onclick=function(){ setOn(!g.on); };
+    ul.querySelectorAll(".tt").forEach(function(el){
+      var t={el:el,cv:el.querySelector("canvas"),sh:new Array(6).fill(null),loaded:false}; t.cx=t.cv.getContext("2d"); g.tiles.push(t);
+      var d=null;
+      el.addEventListener("pointerdown",function(e){ d={x:e.clientX,f:g.f}; setOn(false); el.classList.add("drag"); el.setPointerCapture(e.pointerId); });
+      el.addEventListener("pointermove",function(e){ if(!d) return; g.f=d.f-(e.clientX-d.x)/(el.clientWidth/N*1.4); draw(g); });
+      function end(){ d=null; el.classList.remove("drag"); } el.addEventListener("pointerup",end); el.addEventListener("pointercancel",end);
+      el.addEventListener("keydown",function(e){ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){ e.preventDefault(); setOn(false); g.f+=e.key==="ArrowRight"?1:-1; draw(g); } });
+    });
+    new IntersectionObserver(function(es){ es.forEach(function(e){ g.vis=e.isIntersecting; if(e.isIntersecting) g.tiles.forEach(loadT); }); },{rootMargin:"400px 0px"}).observe(ul);
+  });
+  function loadT(t){ if(t.loaded) return; t.loaded=true;
+    for(var i=0;i<6;i++)(function(i){ var im=new Image(); im.decoding="async"; im.onload=function(){ t.sh[i]=im; if(i===0) drawT(t,0); }; im.src="public/playground/s/"+t.el.dataset.k+"_"+i+".webp"; })(i); }
+  function drawT(t,f){ var im=t.sh[Math.floor(f/10)]; if(!im) return; var i=f%10; t.cx.drawImage(im,(i%5)*720,Math.floor(i/5)*1280,720,1280,0,0,720,1280); var p=t.el.querySelector("img"); if(p) p.remove(); }
+  function draw(g){ var f=((Math.round(g.f)%N)+N)%N; g.tiles.forEach(function(t){ if(t.sh.every(Boolean)) drawT(t,f); else if(f<10) drawT(t,f); }); }
+  var last=performance.now();
+  function tick(now){ var dt=Math.min(now-last,100); last=now;
+    for(var k in groups){ var g=groups[k]; if(g.on&&g.vis&&g.tiles.every(function(t){ return t.sh.every(Boolean); })){ g.f=(g.f+dt/1000*SPS)%N; draw(g); } }
+    requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+
+  // Playground: the try-on flow (public/playground, embed mode) loads on the first tap so the page stays light.
+  var frame=document.getElementById("pg-frame"), go=document.getElementById("pg-start"), dress="gwynne";
+  function load(){ frame.src="public/playground/index.html?embed=1&p="+dress; go.hidden=true; }
+  go.addEventListener("click",load);
+  document.getElementById("pg-dress").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return;
+    this.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed",String(x===b)); }); dress=b.dataset.p; load(); });
+  var tg=document.querySelector(".nav-toggle"), links=document.getElementById("nav-links");
+  if(tg&&links) tg.addEventListener("click",function(){ var o=links.classList.toggle("open"); tg.setAttribute("aria-expanded",String(o)); });
+})();
+</script>
+<script src="public/js/site.js" defer></script>
+<script src="public/js/ask.js" defer></script>
+</body>
+</html>

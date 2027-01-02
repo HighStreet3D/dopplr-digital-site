@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dopplr vs AI try-on vs size charts | Dopplr</title>
+<meta name="description" content="How Dopplr compares with generative AI try-on and size charts or size recommenders, and when each is the right choice for an apparel brand." />
+<link rel="canonical" href="https://dopplr.digital/compare" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Dopplr" />
+<meta property="og:title" content="Dopplr vs AI try-on vs size charts" />
+<meta property="og:description" content="How Dopplr compares with generative AI try-on and size charts or size recommenders, and when each is the right choice for an apparel brand." />
+<meta property="og:url" content="https://dopplr.digital/compare" />
+<meta property="og:image" content="https://dopplr.digital/public/assets/og/dopplr-og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Dopplr vs AI try-on vs size charts", "publisher": {"@type": "Organization", "@id": "https://dopplr.digital/#org", "name": "Dopplr", "url": "https://dopplr.digital/"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dopplr", "item": "https://dopplr.digital/"}, {"@type": "ListItem", "position": 2, "name": "Compare", "item": "https://dopplr.digital/compare"}]}
+</script>
+<link rel="icon" href="public/assets/logos/dopplr-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="public/css/site.css" />
+<style>
+/* Hallmark · page: /compare · shape: per page (design.md) · hero: Banner (head on 7 columns, the line on 5, the table starts above the fold) · sections: Banner · Table (a real table, the Dopplr column one step darker) · Split (which to choose, two wells) · Close card · Footer */
+/* Hallmark · waive 44c · hero ends near 500px of a 900px screen · the locked design.md stamps this route Banner (50 to 60 percent of the screen, first section above the fold); the render reads the first hero field in site.css, which is Stage for the home page */
+/* Hallmark · dropped the eyebrows Compare, Which to choose, Talk to sales · gate 54, each heading below already says it */
+/* Hallmark · converted the role=table div rows (ctable, crow) to a real table with th scope; every cell kept word for word; the empty corner head carries a visually hidden label, Compared on */
+/* Hallmark · reworded "Use the tool that answers your shopper's real question." to "Use the tool that answers your shopper’s real question." · F1 curly apostrophe, the words unchanged */
+/* Hallmark · reworded the close card hours to "Monday to Friday, 9:00am to 6:00pm ET", "Book a call" without the arrow, the footer legal line without dots · shared close and footer copied from index.html, gates 19 and 63 */
+
+/* hero: Banner */
+.page-hero.banner { padding-block: var(--space-4xl) var(--space-lg); }
+.banner__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--space-2xl); align-items: end; }
+.banner h1 { max-width: 12ch; font-size: var(--text-display); }
+.banner .subhead { margin: 0; max-width: 42ch; }
+
+/* the comparison: a real table */
+.ctab { width: 100%; border-collapse: collapse; }
+.ctab th, .ctab td { padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; border-bottom: 1px solid var(--color-rule-2); text-align: left; vertical-align: top; }
+.ctab th:last-child, .ctab td:last-child { padding-right: 0; }
+.ctab thead th { padding-block: 0 var(--space-md); font-size: var(--text-md); font-weight: var(--weight-mid); color: var(--color-ink-2); border-bottom-color: var(--color-ink); white-space: nowrap; }
+.ctab thead th.us { color: var(--color-ink); font-size: var(--text-title); font-weight: var(--display-weight); letter-spacing: -0.02em; }
+.ctab tbody th { width: 19%; font-weight: var(--weight-mid); color: var(--color-ink); }
+.ctab td { width: 27%; color: var(--color-ink-2); }
+.ctab td.us, .ctab thead th.us { color: var(--color-ink); background: var(--color-paper-2); }
+
+/* which to choose: two columns */
+.choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+.choose__col { padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); }
+.choose__col ul { list-style: none; margin: var(--space-lg) 0 0; padding: 0; border-top: 1px solid var(--color-rule-2); }
+.choose__col li { padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule-2); color: var(--color-ink-2); }
+.choose__col li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+@media (max-width: 60rem) {
+  .page-hero.banner { padding-block: var(--space-2xl) var(--space-lg); }
+  .banner__grid, .choose { grid-template-columns: minmax(0, 1fr); }
+  .banner__grid { gap: var(--space-lg); }
+  .choose__col { padding: var(--space-lg); }
+  .ctab thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ctab tr { display: grid; gap: var(--space-sm); padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-rule-2); }
+  .ctab tbody th { font-size: var(--text-title); font-weight: var(--display-weight); letter-spacing: -0.02em; }
+  .ctab th, .ctab td, .ctab tbody th { width: auto; padding: 0; border: 0; }
+  .ctab td::before { content: attr(data-label); display: block; font-size: var(--text-sm); font-weight: var(--weight-mid); color: var(--color-ink); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Dopplr home"><img src="public/assets/logos/dopplr-mark.png" alt="" width="54" height="42" />dopplr</a>
+    <div class="nav-links" id="nav-links">
+      <a href="dresswear.html">Dresswear</a>
+      <a href="innerwear.html">Innerwear</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="results.html">Results</a>
+      <a href="faq.html">FAQ</a>
+      <a href="expert-corner.html">Expert corner</a>
+      <a class="m-only" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+<main id="top">
+  <section class="page-hero banner" id="hero">
+    <div class="wrap banner__grid">
+      <h1>Dopplr vs AI try-on vs size charts.</h1>
+      <p class="subhead">Three ways to help a shopper decide before she buys. They answer different questions. Here’s which one fits which job, including when Dopplr isn’t the right choice.</p>
+    </div>
+  </section>
+
+  <section class="block" id="table">
+    <div class="wrap">
+      <table class="ctab" aria-label="Dopplr compared with generative AI try-on and size charts">
+        <thead>
+          <tr><th scope="col"><span class="visually-hidden">Compared on</span></th><th scope="col" class="us">Dopplr</th><th scope="col">Generative AI try-on</th><th scope="col">Size charts &amp; size recommenders</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">What she sees</th><td class="us" data-label="Dopplr">Your actual garment on a 3D body built to her measurements, which she can spin</td><td data-label="Generative AI try-on">An AI-generated image of the garment on a photo of her or a model</td><td data-label="Size charts &amp; size recommenders">A recommended size or a chart</td></tr>
+          <tr><th scope="row">What it answers</th><td class="us" data-label="Dopplr">How this specific style fits her: the cup and band, or where the hem lands</td><td data-label="Generative AI try-on">Roughly how it might look on her</td><td data-label="Size charts &amp; size recommenders">Which size label to pick</td></tr>
+          <tr><th scope="row">How fit is worked out</th><td class="us" data-label="Dopplr">Computed from how the garment is made and her measurements</td><td data-label="Generative AI try-on">Drawn by an image model; fit isn’t calculated</td><td data-label="Size charts &amp; size recommenders">From measurements or past purchases, per size, not per style</td></tr>
+          <tr><th scope="row">What she gives</th><td class="us" data-label="Dopplr">A few measurements. No photo</td><td data-label="Generative AI try-on">Usually a photo of herself</td><td data-label="Size charts &amp; size recommenders">Measurements or purchase history</td></tr>
+          <tr><th scope="row">Brand safety</th><td class="us" data-label="Dopplr">Renders of your real garment, the same every time</td><td data-label="Generative AI try-on">Output varies between generations and can change garment details</td><td data-label="Size charts &amp; size recommenders">Not visual</td></tr>
+          <tr><th scope="row">Privacy</th><td class="us" data-label="Dopplr">No photos, no likeness stored</td><td data-label="Generative AI try-on">Handles shopper photos, which raises likeness and consent questions</td><td data-label="Size charts &amp; size recommenders">Measurements only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="when">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Use the tool that answers your shopper’s real question.</h2>
+      </div>
+      <div class="choose">
+        <div class="choose__col"><h3>Choose Dopplr when fit decides the sale</h3><ul><li>Bras and intimate apparel, where two styles in the same size fit differently</li><li>Dresses, where length, waist and drape change with height and shape</li><li>You want fewer fit-related returns, not just more engagement</li></ul></div>
+        <div class="choose__col"><h3>Choose something else when…</h3><ul><li>The question is styling or “how does it look”, not fit: generative try-on is built for that</li><li>You only need a size suggestion across a large, simple catalog: a size recommender is cheaper</li><li>You can’t supply garment data for the styles you want to cover</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div class="contact-inner">
+          <div>
+            <h2>Talk to us.</h2>
+            <p>Tell us your category and send one style. We’ll show it on your shoppers’ body shapes before you commit to anything.</p>
+          </div>
+          <dl class="cmeta">
+            <div class="row"><dt class="k">US support and sales</dt><dd class="v">Monday to Friday, 9:00am to 6:00pm ET</dd></div>
+            <div class="row"><dt class="k">Email</dt><dd class="v"><a href="mailto:sresht@highstreet3d.co">sresht@highstreet3d.co</a></dd></div>
+            <div class="row"><dt class="k">Presence</dt><dd class="v">US HQ, Edison, NJ</dd></div>
+            <div class="cbook"><a class="btn btn-accent" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a call</a></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="Dopplr home"><img src="public/assets/logos/dopplr-mark.png" alt="" width="54" height="42" />dopplr</a>
+      <p>Category-specific try-on for innerwear and dresswear: measurements only, no photos, no camera.</p>
+      <div class="foot-backers">
+        <img src="public/assets/logos/cornerstone.png" alt="Cornerstone Ventures" width="1200" height="600" loading="lazy" />
+        <img src="public/assets/logos/batvc.jpg" alt="BAT VC" width="200" height="200" loading="lazy" />
+        <img src="public/assets/logos/flipkart.svg" alt="Flipkart Ventures" width="1200" height="800" loading="lazy" />
+        <img src="public/assets/logos/fef.png" alt="Fashion Entrepreneur Fund" width="300" height="168" loading="lazy" />
+      </div>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Categories</h3>
+      <a href="dresswear.html">Dresswear</a>
+      <a href="innerwear.html">Innerwear</a>
+      <a href="compare.html">Dopplr vs AI try-on</a>
+      <a href="hem-length-by-height.html">Guide: hem length by height</a>
+      <a href="dress-body-shapes.html">Guide: dresses on body shapes</a>
+      <a href="expert-corner.html">Expert corner</a>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Company</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="results.html">Results</a>
+      <a href="faq.html">FAQ</a>
+      <a href="security.html">Security &amp; Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="studios.html">For studios</a>
+      <a href="partners.html">Partners</a>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Get started</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>Highstreet 3D, Inc., a Delaware C-Corp. US HQ Edison, NJ, and Bengaluru, IN.</span>
+    <span>© 2026 Dopplr</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var tg=document.querySelector(".nav-toggle"), links=document.getElementById("nav-links");
+  if(tg&&links) tg.addEventListener("click",function(){ var o=links.classList.toggle("open"); tg.setAttribute("aria-expanded",String(o)); });
+})();
+</script>
+<script src="public/js/site.js" defer></script>
+<script src="public/js/ask.js" defer></script>
+</body>
+</html>

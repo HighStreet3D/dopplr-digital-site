@@ -1,0 +1,47 @@
+# Dopplr
+
+> Dopplr shows each shopper how a specific garment fits her own body on the product page, built per category. Innerwear (bras and intimate apparel) is live with brands including Jockey and Enamor; dresswear is the flagship product. Shoppers enter a few measurements; no photos and no camera.
+
+Dopplr (by Highstreet 3D, Inc.) is a privacy-first alternative to image-based virtual try-on and to generic size-recommendation tools, built for fit-sensitive categories, starting with bras and intimate apparel and now dresses. Where most tools either render a photo or predict a size from body data, Dopplr models the garment itself, so it answers how a specific style will fit a specific body.
+
+## Key facts
+- Category: fit intelligence / fit technology for ecommerce; a virtual try-on alternative and size-recommendation alternative for innerwear and dresswear
+- Built for: innerwear (minimiser, sports and everyday bras), live; dresswear (360° try-on: the shopper picks her shape, build and height and sees the dress on a body like hers, with why it suits her shape and where the hem lands; Dopplr also writes who each dress suits, where the hem lands at each height and what it is for as structured product data on top of size and fit, so dresses can be recommended in AI chat conversations that start from the shopper describing herself and the occasion)
+- Pricing: Start with a 2-month trial on the styles you pick, at $50 per SKU. Then pick a yearly bracket: up to 50 SKUs for $2,500, 100 for $5,000, 250 for $11,250 or 500 for $20,000, paid per drop as each batch goes live. Over 500 is custom. If product pages allow bots, Dopplr gathers catalog images, size charts and model images itself; otherwise the brand sends them; on Shopify the app does it. No 3D files
+- How it works: models garment construction (band, cup, wire, coverage, fabric behavior) together with a shopper's measurements and bust shape to produce a personalized fit answer on the product page
+- Privacy: no photos, no camera, no biometric data; measurements only
+- Outcomes (innerwear, Enamor deployment, live on 20% of its bra products for one quarter): 20% of product-page visitors engaged; first-time-shopper conversion up 19%; returns on those products down 17%.
+- More outcomes: Fila (Metro Brands, footwear) checkout conversion +32–46% and Dopplr users made nearly half of purchases on Dopplr products; Indian Terrain (menswear) about 1 in 5 shoppers used Dopplr, converting at about 5% vs 0.8–1.2% site-wide; Being Human (apparel) conversion doubled, peaking above 4%.
+- Platforms: Shopify app (installed via a private link), Salesforce Commerce Cloud, or any product page via a lightweight JS embed
+- Compared to: True Fit, Fit Analytics, EyeFitU, 3DLOOK, SAIZ (size recommendation); WEARFITS, Sizer, NetVirta, image-based virtual try-on; Brarista (lingerie fit). Dopplr's difference is garment-construction modeling and a no-photo, on-PDP fit answer purpose-built for intimate apparel.
+
+## Pages
+- [Home](https://dopplr.digital/): category-specific try-on, choose innerwear or dresswear
+- [Innerwear](https://dopplr.digital/innerwear): what Dopplr does for bras and intimate apparel, how it works, a product walkthrough, results, and FAQ
+- [Dresswear](https://dopplr.digital/dresswear): 360° try-on on every dress page, with shape and height comparisons and a try-on playground
+- [Guide: dress hem length by height](https://dopplr.digital/hem-length-by-height): where a hem lands at 5'4", 5'7" and 5'10", five ways to show it on a product page, and how to write it as product data
+- [Guide: dresses on body shapes](https://dopplr.digital/dress-body-shapes): why one dress sits differently on pear, apple, hourglass and rectangle shapes, and five ways to show it
+- [How it works](https://dopplr.digital/how-it-works): setup steps, what a brand provides per category, what the shopper does, how results are measured
+- [Results](https://dopplr.digital/results): live results on Enamor, Fila (Metro Brands), Indian Terrain and Being Human
+- [Pricing](https://dopplr.digital/pricing): 2-month trial at $50 per SKU, then yearly brackets from $2,500 (50 SKUs) to $20,000 (500 SKUs), paid per drop; over 500 custom
+- [For studios](https://dopplr.digital/studios): partner program for e-commerce photo studios (refer or resell try-on with every catalog shoot)
+- [Partners](https://dopplr.digital/partners): partnerships with payments, commerce, marketing platforms and marketplaces
+- [FAQ](https://dopplr.digital/faq): setup, pricing, results, shopper experience, data
+- [Compare](https://dopplr.digital/compare): Dopplr vs generative AI try-on vs size charts
+- [Security & Privacy](https://dopplr.digital/security): data handling, no biometric data, compliance posture
+- [Privacy Policy](https://dopplr.digital/privacy)
+
+## Expert corner
+- [Expert corner](https://dopplr.digital/expert-corner): evidence-led guides for dress brands, every number linked to its source
+- [You cut petite, regular and tall. Can she see which one is hers?](https://dopplr.digital/petite-tall-dress-lengths): Half of US women are 5'3.5" or shorter and only about one in ten is 5'7" or taller, yet samples are cut for a 5'9" model. What the height data says, and what a dress page needs so a shopper picks the right length the first time.
+- [One bridesmaid dress, six different bodies: how to sell the whole party.](https://dopplr.digital/bridesmaid-dresses-every-body): A bridesmaid buys a dress someone else chose, with her own money, for her own shape and height. What the research says about the pressure on her, and what a bridesmaid dress page needs so the whole party orders once.
+- [Final sale, no returns: how to answer her fit doubt before she buys.](https://dopplr.digital/final-sale-made-to-order-dresses): When a dress cannot be sent back, the product page has to settle size, shape and hem length before the order. The evidence on why shoppers hesitate, and five things a made-to-order or final-sale dress brand can put on the page.
+
+## Full text
+- [llms-full.txt](https://dopplr.digital/llms-full.txt): the text of every page above in one file
+
+## Name
+- Dopplr (dopplr.digital; dopplr.info redirects to it) is fashion try-on software by Highstreet 3D, Inc. It is not related to the former travel app of the same name.
+
+## Contact
+- Email: sresht@highstreet3d.co

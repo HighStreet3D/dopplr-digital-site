@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How Dopplr works: setup, what you send, what shoppers see | Dopplr</title>
+<meta name="description" content="How Dopplr goes live on your product pages: pick your styles, send the garment data you already have, install on Shopify, and measure conversion and returns." />
+<link rel="canonical" href="https://dopplr.digital/how-it-works" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Dopplr" />
+<meta property="og:title" content="How Dopplr works: setup, what you send, what shoppers see" />
+<meta property="og:description" content="How Dopplr goes live on your product pages: pick your styles, send the garment data you already have, install on Shopify, and measure conversion and returns." />
+<meta property="og:url" content="https://dopplr.digital/how-it-works" />
+<meta property="og:image" content="https://dopplr.digital/public/assets/og/dopplr-og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to put Dopplr live on your product pages", "step": [{"@type": "HowToStep", "name": "Pick your styles"}, {"@type": "HowToStep", "name": "We gather what you already have"}, {"@type": "HowToStep", "name": "We build each style's fit"}, {"@type": "HowToStep", "name": "Install on your store"}, {"@type": "HowToStep", "name": "Go live and measure"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dopplr", "item": "https://dopplr.digital/"}, {"@type": "ListItem", "position": 2, "name": "How it works", "item": "https://dopplr.digital/how-it-works"}]}
+</script>
+<link rel="icon" href="public/assets/logos/dopplr-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="public/css/site.css" />
+<style>
+/* Hallmark · page: /how-it-works · shape: per page (design.md) · hero: Banner (head on 7 columns, the line on 5, the setup steps start above the fold) · sections: Banner · Steps (setup, head beside the run) · Split (what you provide, two columns) · Grid (what the shopper does, three across) · Band (the measure statement beside its line and links) · Close card · Footer */
+/* Hallmark · waive 44c · hero ends near 600px of a 900px screen · the locked design.md stamps this route Banner (50 to 60 percent of the screen, first section above the fold); the render reads the first hero field in site.css, which is Stage for the home page */
+/* Hallmark · dropped the eyebrows How it works, Setup, How you will know it is working, Talk to sales · gate 54, each heading below already says it */
+/* Hallmark · reworded "Mostly things you already have. No new photoshoot." to "What you provide" · gate 54: the eyebrow named a figurative head, so the label became the h2 and the old head the lead line */
+/* Hallmark · reworded "A few measurements in, her own fit out." to "What your shopper does" · gate 54: the eyebrow named a figurative head, so the label became the h2 and the old head the lead line */
+/* Hallmark · reworded "We build each style's fit" to "We build each style’s fit" · F1 curly apostrophe, the words unchanged */
+/* Hallmark · reworded the tags Innerwear, Live and Dresswear (joined by a middle dot) to "Innerwear, live" and "Dresswear, our flagship", set below the h3 · gates 63 and 54, no dot strings and no label over a head */
+/* Hallmark · reworded "2–4 weeks" to "2 to 4 weeks" · gate 19 names the dash in copy */
+/* Hallmark · reworded the close card hours to "Monday to Friday, 9:00am to 6:00pm ET", "Book a call" without the arrow, the footer legal line without dots · shared close and footer copied from index.html, gates 19 and 63 */
+
+/* hero: Banner */
+.page-hero.banner { padding-block: var(--space-4xl) var(--space-lg); }
+.banner__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--space-2xl); align-items: end; }
+.banner h1 { max-width: none; font-size: var(--text-display); }
+.banner .subhead { margin: 0; max-width: 42ch; }
+
+/* setup: the head held beside the numbered run */
+.setup__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
+.setup__grid .section-head { position: sticky; top: calc(72px + var(--space-xl)); margin: 0; }
+.setup .steps { margin-top: 0; }
+.setup .steps li { grid-template-columns: minmax(0, 1fr) minmax(0, 5fr); }
+.setup .steps li::before { font-size: var(--text-display-s); line-height: 0.9; letter-spacing: -0.04em; }
+.setup .steps p { max-width: 60ch; }
+
+/* what you provide: two columns under a split head */
+.kit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+.kit__col { padding-top: var(--space-lg); border-top: 1px solid var(--color-ink); }
+.kit__status { margin-top: var(--space-xs); font-size: var(--text-sm); font-weight: var(--weight-mid); color: var(--color-accent-text); }
+.kit ul { list-style: none; margin: var(--space-lg) 0 0; padding: 0; border-top: 1px solid var(--color-rule-2); }
+.kit li { padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule-2); color: var(--color-ink-2); }
+
+/* what the shopper does: three across */
+.trio { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.trio li { display: grid; align-content: start; gap: var(--space-md); min-height: 15rem; padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); }
+.trio p { color: var(--color-ink-2); }
+
+/* how you will know: a band, the head beside the line and its links */
+.judged__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns) var(--space-2xl); align-items: end; }
+.judged__body > p { font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); max-width: 52ch; }
+.judged__body .cta-row { margin-top: var(--space-lg); }
+
+@media (max-width: 60rem) {
+  .page-hero.banner { padding-block: var(--space-2xl) var(--space-lg); }
+  .banner__grid, .setup__grid, .judged__grid, .kit { grid-template-columns: minmax(0, 1fr); }
+  .banner__grid { gap: var(--space-lg); }
+  .setup__grid .section-head { position: static; margin-bottom: var(--space-xl); }
+  .trio { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .trio li { min-height: 0; padding: var(--space-lg); }
+  .kit { gap: var(--space-2xl); }
+  .judged__grid { gap: var(--space-xl); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Dopplr home"><img src="public/assets/logos/dopplr-mark.png" alt="" width="54" height="42" />dopplr</a>
+    <div class="nav-links" id="nav-links">
+      <a href="dresswear.html">Dresswear</a>
+      <a href="innerwear.html">Innerwear</a>
+      <a href="how-it-works.html" aria-current="page">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="results.html">Results</a>
+      <a href="faq.html">FAQ</a>
+      <a href="expert-corner.html">Expert corner</a>
+      <a class="m-only" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+<main id="top">
+  <section class="page-hero banner" id="hero">
+    <div class="wrap banner__grid">
+      <h1>From your size chart to her body, on your product page.</h1>
+      <p class="subhead">What you send us, what we do with it, what your shopper sees, and how you’ll know it’s working. Dresswear is our flagship product; innerwear is live with brands today.</p>
+    </div>
+  </section>
+
+  <section class="block setup" id="setup">
+    <div class="wrap setup__grid">
+      <div class="section-head">
+        <h2>Five steps, and most of the work is ours.</h2>
+      </div>
+      <ol class="steps">
+        <li><div><h3>Pick your styles</h3><p>Start with the styles that matter most to you, by traffic or by returns. You don’t need to touch the rest of your catalog.</p></div></li>
+        <li><div><h3>We gather what you already have</h3><p>If your product pages allow bots, we gather your catalog images, size charts and model images ourselves. If they don’t, we need you to send them. On Shopify, our app does this for you. No 3D files, no new photoshoot.</p></div></li>
+        <li><div><h3>We build each style’s fit</h3><p>For a bra, how the cup, band and wire sit on different bodies. For a dress, where the hem, waist seam and neckline land at different heights and shapes. Your team doesn’t need to do this part.</p></div></li>
+        <li><div><h3>Install on your store</h3><p>A Shopify app built for your store, installed through a private link we create for you. Salesforce Commerce Cloud or any other product page works through a lightweight script. No re-platforming and no custom development.</p></div></li>
+        <li><div><h3>Go live and measure</h3><p>Engagement, conversion and returns per style, against the targets you set before launch. For innerwear, typically 2 to 4 weeks to go live and about 5 weeks to a clear read.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="provide" id="provide">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <h2>What you provide</h2>
+        <p class="lead">Things you already have. If your product pages allow bots, we gather them ourselves; if not, you send them. On Shopify, our app does it.</p>
+      </div>
+      <div class="kit">
+        <div class="kit__col"><h3>Bras and intimate apparel</h3><p class="kit__status">Innerwear, live</p><ul><li>Catalog photos you already use: front, back and side</li><li>Your size charts</li><li>A product page on Shopify, Salesforce Commerce Cloud or similar</li></ul></div>
+        <div class="kit__col"><h3>Dresses</h3><p class="kit__status">Dresswear, our flagship</p><ul><li>Catalog photos you already use: front, back and side</li><li>The model’s height and the size she wears</li><li>Size and length charts, including petite and tall if you sell them</li><li>A product page on Shopify, Salesforce Commerce Cloud or similar</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shopper" id="shopper">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What your shopper does</h2>
+        <p class="lead">A few measurements in, her own fit out.</p>
+      </div>
+      <ol class="trio">
+        <li><h3>She enters what she already knows</h3><p>Innerwear: underbust, overbust and bust shape. Dresswear: height, body shape and build. No photo, no camera.</p></li>
+        <li><h3>She sees the style on a body like hers</h3><p>The actual garment on a 3D body built to her measurements, which she can spin. For a dress, she sees where the hem lands at her height.</p></li>
+        <li><h3>She asks in her own words</h3><p>On innerwear pages she can ask about the exact style (“Will I bounce in this?”, “Will it show under a shirt?”) and get an answer about her body, not a size chart.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-band judged" id="measure">
+    <div class="wrap judged__grid">
+      <h2>Judged on your numbers, not ours.</h2>
+      <div class="judged__body">
+        <p>You set the success criteria before launch. We report a per-style fit funnel, engagement, conversion and return impact, down to the SKU. Return impact needs your order-level data.</p>
+        <div class="cta-row"><a class="btn btn-ghost" href="results.html">See results</a><a class="btn btn-ghost" href="security.html">Data and privacy</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div class="contact-inner">
+          <div>
+            <h2>Talk to us.</h2>
+            <p>Tell us your category and send one style. We’ll show it on your shoppers’ body shapes before you commit to anything.</p>
+          </div>
+          <dl class="cmeta">
+            <div class="row"><dt class="k">US support and sales</dt><dd class="v">Monday to Friday, 9:00am to 6:00pm ET</dd></div>
+            <div class="row"><dt class="k">Email</dt><dd class="v"><a href="mailto:sresht@highstreet3d.co">sresht@highstreet3d.co</a></dd></div>
+            <div class="row"><dt class="k">Presence</dt><dd class="v">US HQ, Edison, NJ</dd></div>
+            <div class="cbook"><a class="btn btn-accent" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a call</a></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="Dopplr home"><img src="public/assets/logos/dopplr-mark.png" alt="" width="54" height="42" />dopplr</a>
+      <p>Category-specific try-on for innerwear and dresswear: measurements only, no photos, no camera.</p>
+      <div class="foot-backers">
+        <img src="public/assets/logos/cornerstone.png" alt="Cornerstone Ventures" width="1200" height="600" loading="lazy" />
+        <img src="public/assets/logos/batvc.jpg" alt="BAT VC" width="200" height="200" loading="lazy" />
+        <img src="public/assets/logos/flipkart.svg" alt="Flipkart Ventures" width="1200" height="800" loading="lazy" />
+        <img src="public/assets/logos/fef.png" alt="Fashion Entrepreneur Fund" width="300" height="168" loading="lazy" />
+      </div>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Categories</h3>
+      <a href="dresswear.html">Dresswear</a>
+      <a href="innerwear.html">Innerwear</a>
+      <a href="compare.html">Dopplr vs AI try-on</a>
+      <a href="hem-length-by-height.html">Guide: hem length by height</a>
+      <a href="dress-body-shapes.html">Guide: dresses on body shapes</a>
+      <a href="expert-corner.html">Expert corner</a>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Company</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="results.html">Results</a>
+      <a href="faq.html">FAQ</a>
+      <a href="security.html">Security &amp; Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="studios.html">For studios</a>
+      <a href="partners.html">Partners</a>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Get started</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>Highstreet 3D, Inc., a Delaware C-Corp. US HQ Edison, NJ, and Bengaluru, IN.</span>
+    <span>© 2026 Dopplr</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var tg=document.querySelector(".nav-toggle"), links=document.getElementById("nav-links");
+  if(tg&&links) tg.addEventListener("click",function(){ var o=links.classList.toggle("open"); tg.setAttribute("aria-expanded",String(o)); });
+})();
+</script>
+<script src="public/js/site.js" defer></script>
+<script src="public/js/ask.js" defer></script>
+</body>
+</html>

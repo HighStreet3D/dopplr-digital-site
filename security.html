@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Security &amp; Privacy - Dopplr</title>
+<meta name="description" content="How Dopplr handles data: measurements only, no photos, no camera, no biometric data. Encryption, retention, access control, GDPR and CCPA." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Dopplr" />
+<meta property="og:title" content="Security &amp; Privacy - Dopplr" />
+<meta property="og:description" content="How Dopplr handles data: measurements only, no images, no camera, no biometric identifiers. Data handling, retention, and compliance posture." />
+<meta property="og:url" content="https://dopplr.digital/security.html" />
+<meta property="og:image" content="https://dopplr.digital/public/assets/og/dopplr-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://dopplr.digital/public/assets/og/dopplr-og.png" />
+<link rel="canonical" href="https://dopplr.digital/security" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "url": "https://dopplr.digital/security", "name": "Security & Privacy", "isPartOf": {"@id": "https://dopplr.digital/#website"}, "publisher": {"@id": "https://dopplr.digital/#org"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dopplr", "item": "https://dopplr.digital/"}, {"@type": "ListItem", "position": 2, "name": "Security & Privacy", "item": "https://dopplr.digital/security"}]}
+</script>
+<link rel="icon" href="public/assets/logos/dopplr-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="public/css/site.css" />
+<style>
+/* Hallmark · page: /security · shape: Long Document · hero: Banner (title, one line, the facts) · sections: Banner · Document (sticky contents on 4 columns, the text on 8: two lists, rows of controls, four points, a statement) · Close card · Footer */
+/* Hallmark · waive 44c · hero ends near 60% of the screen, the document starting above the fold · a Banner for a reference page, layout.md § 6 gives docs this posture */
+/* Hallmark · waive 78 · h2 at --text-2xl under a display-s title · a Long Document reads its heads as signposts in the text, so they sit at the title step, not the landing section scale */
+/* hero: Banner, the title and one line, the facts under a hairline */
+.doc-hero { padding-block: var(--space-3xl) 0; }
+.doc-hero h1 { font-size: var(--text-display-s); max-width: 18ch; }
+.doc-hero .subhead { margin-top: var(--space-lg); max-width: 54ch; line-height: 1.6; }
+.doc-hero .subhead a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
+.doc-hero .subhead a:hover { color: var(--color-accent-text); }
+.doc-hero .support { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+.doc-meta { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin: var(--space-xl) 0 0; padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
+.doc-meta > div { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+.doc-meta dt { font-weight: var(--weight-mid); color: var(--color-ink); }
+.doc-meta dd { margin: 0; }
+
+/* the document: contents on 4 columns, sticky; the text on 8 */
+.doc { padding-top: var(--section-gap-s); }
+.doc-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.doc-toc { grid-column: 1 / 5; position: sticky; top: calc(72px + var(--space-xl)); }
+.doc-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--color-rule-2); }
+.doc-toc a { display: block; padding: var(--space-xs) 0 var(--space-xs) var(--space-md); margin-left: -1px; border-left: 2px solid transparent; font-size: var(--text-sm); line-height: 1.4; color: var(--color-ink-2); }
+.doc-toc a:hover { color: var(--color-ink); text-decoration: none; border-left-color: var(--color-accent); }
+.doc-toc a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.doc-body { grid-column: 5 / 13; min-width: 0; }
+.doc-sec { padding-block: var(--space-2xl); border-top: 1px solid var(--color-rule); }
+.doc-sec:first-child { padding-top: 0; border-top: 0; }
+.doc-sec:last-child { padding-bottom: 0; }
+.doc-sec h2 { font-size: var(--text-2xl); line-height: 1.15; max-width: 28ch; }
+.doc-sec h3 { font-size: var(--text-lg); line-height: 1.3; }
+.doc-sec > p, .doc-list li, .doc-box p { max-width: 58ch; line-height: 1.7; color: var(--color-ink-2); }
+.doc-sec > p { margin-top: var(--space-md); }
+.doc-sec > p.lead { font-size: var(--text-lead); line-height: 1.6; color: var(--color-ink-2); max-width: 60ch; }
+.doc-sec a:not(.btn) { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.doc-sec a:not(.btn):hover { color: var(--color-accent-text); }
+.doc-sec a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.doc-list { margin: var(--space-md) 0 0; padding-left: 1.2em; display: grid; gap: var(--space-sm); }
+.doc-list li::marker { color: var(--color-muted); }
+.doc-note { margin-top: var(--space-xl); padding-left: var(--space-md); border-left: 2px solid var(--color-rule-2); font-size: var(--text-sm); line-height: 1.65; color: var(--color-ink-2); max-width: 60ch; }
+.doc-box { margin-top: var(--space-xl); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.doc-box h3 { margin-bottom: var(--space-sm); }
+.doc-box p + p { margin-top: var(--space-sm); }
+.doc-box .quote { color: var(--color-ink); }
+
+@media (max-width: 60rem) {
+  .doc-grid { grid-template-columns: minmax(0, 1fr); }
+  .doc-toc { position: static; grid-column: auto; margin-bottom: var(--space-2xl); }
+  .doc-body { grid-column: auto; }
+}
+@media (max-width: 40rem) {
+  .doc-box { padding: var(--space-lg); }
+  .doc-toc a { padding-left: var(--space-sm); font-size: var(--text-xs); white-space: nowrap; }
+}
+/* minimization: two lists side by side, a mark per line */
+.uses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-xl); }
+.uses h3 { padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-ink); }
+.uses ul { list-style: none; margin: 0; padding: 0; }
+.uses li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule); line-height: 1.6; color: var(--color-ink-2); }
+.uses li svg { margin-top: 0.2em; }
+.uses .use svg { color: var(--color-accent-text); }
+.uses .never svg { color: var(--color-muted); }
+
+/* handling: rows, the control on the left, how it is done on the right */
+.ctl-rows { margin-top: var(--space-xl); border-top: 1px solid var(--color-rule-2); }
+.ctl-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: var(--gap-columns); padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-rule-2); align-items: baseline; }
+.ctl-row p { line-height: 1.7; color: var(--color-ink-2); }
+
+/* compliance: four points, two across, a hairline over each */
+.posture { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); margin-top: var(--space-xl); }
+.posture > div { padding-top: var(--space-md); border-top: 2px solid var(--color-ink); }
+.posture p { margin-top: var(--space-xs); line-height: 1.7; color: var(--color-ink-2); }
+
+/* the shopper: the paragraph set as a statement */
+.doc-sec > p.statement { font-size: var(--text-xl); line-height: 1.45; color: var(--color-ink); max-width: 48ch; }
+
+@media (max-width: 60rem) {
+  .uses, .posture { grid-template-columns: minmax(0, 1fr); }
+  .ctl-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+}
+</style>
+<!-- RB2B visitor identification -->
+<script>!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("EN4M0HJ1P5OM");</script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Dopplr home"><img src="public/assets/logos/dopplr-mark.png" alt="" width="54" height="42" />dopplr</a>
+    <div class="nav-links" id="nav-links">
+      <a href="dresswear.html">Dresswear</a>
+      <a href="innerwear.html">Innerwear</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="results.html">Results</a>
+      <a href="faq.html">FAQ</a>
+      <a href="expert-corner.html">Expert corner</a>
+      <a class="m-only" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+<main id="top">
+  <section class="doc-hero" id="hero">
+    <div class="wrap">
+      <h1>Privacy is the default, not a setting.</h1>
+      <p class="subhead">Dopplr answers a fit question from a shopper’s measurements, never from an image of her. There is no photo to upload, no camera to grant, and no likeness to store. Here’s exactly what we handle, and how.</p>
+      <ul class="support">
+        <li><b>No photos</b></li>
+        <li><b>No camera access</b></li>
+        <li><b>No biometric identifiers</b></li>
+        <li><b>No likeness stored</b></li>
+        <li>Measurements only</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="doc" id="document">
+    <div class="wrap doc-grid">
+      <nav class="doc-toc" aria-label="On this page">
+        <ol>
+          <li><a href="#minimization">Data minimization</a></li>
+          <li><a href="#handling">Data handling</a></li>
+          <li><a href="#compliance">Compliance posture</a></li>
+          <li><a href="#shopper">For the shopper</a></li>
+        </ol>
+      </nav>
+      <div class="doc-body">
+        <div class="doc-sec" id="minimization">
+          <h2>What we use, and what we never touch.</h2>
+          <p class="lead">The fit engine only needs enough to compute how a garment is likely to sit on a body. It is built to work with the least sensitive data possible.</p>
+          <div class="uses">
+            <div class="use">
+              <h3>What Dopplr uses</h3>
+              <ul>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span><b>Shopper-provided measurements</b>: for innerwear, underbust, overbust and a bust-shape selection; for dresswear, height, body shape and build.</span></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span><b>Garment specifications</b> you supply: for bras, construction, wire, band, coverage and fabric behavior; for dresses, the catalog photos, length and fabric.</span></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span><b>Anonymous interaction events</b>: which questions were asked, which styles were viewed.</span></li>
+              </ul>
+            </div>
+            <div class="never">
+              <h3>What Dopplr never uses</h3>
+              <ul>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Photos or video of the shopper.</span></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Camera or device sensor access.</span></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Biometric identifiers or facial data.</span></li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Any recreated image or likeness of the shopper.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-sec" id="handling">
+          <h2>How your data is handled.</h2>
+          <p class="lead">Clear, stated policies: the ones your security and legal teams ask for on the first call.</p>
+          <div class="ctl-rows">
+            <div class="ctl-row">
+              <h3>Encryption</h3>
+              <p>Data is encrypted in transit (TLS 1.2+) and at rest. Measurements are stored only as the values needed to compute fit.</p>
+            </div>
+            <div class="ctl-row">
+              <h3>Retention &amp; deletion</h3>
+              <p>Retention windows are agreed at kickoff. Shopper and brand data can be deleted on request, and on termination per your contract.</p>
+            </div>
+            <div class="ctl-row">
+              <h3>Access control</h3>
+              <p>Least-privilege access, scoped to the people who operate your deployment. Actions are logged and auditable.</p>
+            </div>
+            <div class="ctl-row">
+              <h3>Data residency</h3>
+              <p>US data can be hosted in US regions. Sub-processors and hosting locations are disclosed in your data-processing agreement.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-sec" id="compliance">
+          <h2>Built to pass your review.</h2>
+          <p class="lead">Because Dopplr never handles photos or biometric data, the review surface is small by design. We support the obligations your team is accountable for:</p>
+          <div class="posture">
+            <div>
+              <h3>GDPR &amp; CCPA</h3>
+              <p>Aligned with GDPR and CCPA principles: lawful basis, data-subject requests, and deletion supported. DPAs available.</p>
+            </div>
+            <div>
+              <h3>Biometric-law friendly</h3>
+              <p>No facial or biometric data means no exposure under BIPA-style biometric-privacy statutes, a question US intimate-apparel legal teams raise early.</p>
+            </div>
+            <div>
+              <h3>Vendor security reviews</h3>
+              <p>We complete security questionnaires and support your procurement and infosec process during evaluation.</p>
+            </div>
+            <div>
+              <h3>Documentation on request</h3>
+              <p>Our current security documentation, sub-processor list, and any formal certifications are shared under NDA during evaluation.</p>
+            </div>
+          </div>
+          <p class="doc-note"><b>A note on certifications:</b> we don’t list badges we can’t substantiate. Ask us where we are on SOC&nbsp;2 and other standards, and we’ll show you our current status and roadmap under NDA.</p>
+        </div>
+
+        <div class="doc-sec" id="shopper">
+          <h2>She never appears, because she never has to.</h2>
+          <p class="statement">The 3D body a shopper sees is generated from the measurements she enters, not from a picture of her. Dopplr never captures, requests, or recreates an image of any shopper. That’s not a privacy mode she has to find, it’s the only way the product works.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div class="contact-inner">
+          <div>
+            <h2>Questions from security, legal, or procurement?</h2>
+            <p>Tell us about your categories and goals, or send your security questionnaire, a member of our US team will follow up. Prefer to talk it through? Book a time that works for you.</p>
+          </div>
+          <dl class="cmeta">
+            <div class="row"><dt class="k">US support and sales</dt><dd class="v">Monday to Friday, 9:00am to 6:00pm ET</dd></div>
+            <div class="row"><dt class="k">Email</dt><dd class="v"><a href="mailto:sresht@highstreet3d.co">sresht@highstreet3d.co</a></dd></div>
+            <div class="row"><dt class="k">Presence</dt><dd class="v">US HQ, Edison, NJ</dd></div>
+            <div class="cbook"><a class="btn btn-accent" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a call</a></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="Dopplr home"><img src="public/assets/logos/dopplr-mark.png" alt="" width="54" height="42" />dopplr</a>
+      <p>Category-specific try-on for innerwear and dresswear: measurements only, no photos, no camera.</p>
+      <div class="foot-backers">
+        <img src="public/assets/logos/cornerstone.png" alt="Cornerstone Ventures" width="1200" height="600" loading="lazy" />
+        <img src="public/assets/logos/batvc.jpg" alt="BAT VC" width="200" height="200" loading="lazy" />
+        <img src="public/assets/logos/flipkart.svg" alt="Flipkart Ventures" width="1200" height="800" loading="lazy" />
+        <img src="public/assets/logos/fef.png" alt="Fashion Entrepreneur Fund" width="300" height="168" loading="lazy" />
+      </div>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Categories</h3>
+      <a href="dresswear.html">Dresswear</a>
+      <a href="innerwear.html">Innerwear</a>
+      <a href="compare.html">Dopplr vs AI try-on</a>
+      <a href="hem-length-by-height.html">Guide: hem length by height</a>
+      <a href="dress-body-shapes.html">Guide: dresses on body shapes</a>
+      <a href="expert-corner.html">Expert corner</a>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Company</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="results.html">Results</a>
+      <a href="faq.html">FAQ</a>
+      <a href="security.html">Security &amp; Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="studios.html">For studios</a>
+      <a href="partners.html">Partners</a>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Get started</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>Highstreet 3D, Inc., a Delaware C-Corp. US HQ Edison, NJ, and Bengaluru, IN.</span>
+    <span>© 2026 Dopplr</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var tg=document.querySelector(".nav-toggle"), links=document.getElementById("nav-links");
+  if(tg&&links) tg.addEventListener("click",function(){ var o=links.classList.toggle("open"); tg.setAttribute("aria-expanded",String(o)); });
+})();
+</script>
+<script src="public/js/site.js" defer></script>
+<script src="public/js/ask.js" defer></script>
+</body>
+</html>

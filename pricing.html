@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dopplr pricing: a 2-month trial, then a yearly bracket | Dopplr</title>
+<meta name="description" content="Dopplr pricing: start with a 2-month trial on the styles you pick, at $50 per SKU. Then pick a yearly bracket: up to 50 SKUs $2,500, 100 SKUs $5,000, 250 SKUs $11,250, 500 SKUs $20,000, paid per drop." />
+<link rel="canonical" href="https://dopplr.digital/pricing" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Dopplr" />
+<meta property="og:title" content="Dopplr pricing" />
+<meta property="og:description" content="Dopplr pricing: start with a 2-month trial on the styles you pick, at $50 per SKU. Then pick a yearly bracket: up to 50 SKUs $2,500, 100 SKUs $5,000, 250 SKUs $11,250, 500 SKUs $20,000, paid per drop." />
+<meta property="og:url" content="https://dopplr.digital/pricing" />
+<meta property="og:image" content="https://dopplr.digital/public/assets/og/dopplr-og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://dopplr.digital/pricing#page", "url": "https://dopplr.digital/pricing", "name": "Dopplr pricing", "description": "Dopplr pricing: start with a 2-month trial on the styles you pick, at $50 per SKU. Then pick a yearly bracket: up to 50 SKUs $2,500, 100 SKUs $5,000, 250 SKUs $11,250, 500 SKUs $20,000, paid per drop.", "about": {"@id": "https://dopplr.digital/#app"}, "isPartOf": {"@id": "https://dopplr.digital/#website"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dopplr", "item": "https://dopplr.digital/"}, {"@type": "ListItem", "position": 2, "name": "Pricing", "item": "https://dopplr.digital/pricing"}]}
+</script>
+<link rel="icon" href="public/assets/logos/dopplr-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="public/css/site.css" />
+<style>
+/* Hallmark · page: /pricing · shape: Plans · hero: Banner (the head block on 7 columns, the plans start above the fold) · sections: Banner (head) · Plans (billing switch, Trial beside Platform, one row of what we need) · Rows (pricing questions beside their head) · Close card · Footer */
+/* Hallmark · dropped the eyebrows "Pricing", "Pricing questions" and "Talk to sales" · 54, each heading already says it; reworded "Months 1–3." to "Months 1 to 3.", "+ $50 per SKU, one time · minimum 20 SKUs" to "+ $50 per SKU, one time, minimum 20 SKUs", "Start a trial →" to "Start a trial", the close card to the shared one · 19, 63 */
+/* Hallmark · moved "Start here" from above the Trial name to beside it, and the plan names from h3 to h2 · 54 (no label over a heading), F21 (h1 then h2) */
+/* Hallmark · waive 44c · hero: Banner, the gate's own guard; sloplint reads the first hero: in the site.css stamp (Stage, for /) and so misses this route's posture · the Banner is chosen so the switch and both plans' buttons start above the fold at 1440 x 900 */
+
+/* hero: Banner, the head on 7 of 12 columns */
+.pr-hero { padding-block: var(--space-3xl) 0; }
+.pr-hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+.pr-hero .pr-head { grid-column: 1 / span 7; max-width: none; }
+.pr-hero h1 { font-size: var(--text-display-s); max-width: 18ch; }
+.pr-hero .pr-head p { max-width: 52ch; }
+@media (max-width: 60rem) { .pr-hero { padding-top: var(--space-2xl); } .pr-hero .pr-head { grid-column: 1 / -1; } }
+
+/* plans: the switch, then Trial beside Platform, buttons aligned on shared rows */
+main > section.pricing { padding-top: var(--section-gap-s); }
+.pricing .billing { margin-top: 0; }
+.plans { grid-template-rows: repeat(6, auto); row-gap: 0; margin-top: var(--space-xl); }
+.plan { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
+.plan--featured { border: 2px solid var(--color-ink); }
+.plan-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2xs) var(--space-md); }
+.plan-top .plan-name { max-width: none; }
+.plan-top .plan-badge { order: 0; margin: 0; }
+.plan .btn { align-self: start; }
+@media (max-width: 60rem) {
+  .plans { grid-template-rows: none; row-gap: var(--gap-columns); }
+  .plan { display: flex; grid-row: auto; }
+}
+@media (max-width: 40rem) { .plan { padding: var(--space-lg); } }
+
+/* pricing questions: the head on 4 columns beside the rows on 8 */
+.pf-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); align-items: start; }
+.pf-grid .section-head { margin-bottom: 0; }
+.pf-grid h2 { font-size: var(--text-section); max-width: 12ch; }
+.pf-grid .faq-list { margin-top: 0; }
+.pf-grid .pr-foot { text-align: left; }
+@media (max-width: 60rem) { .pf-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
+.plans--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--gap-columns); }
+.plans--4 .plan-price .amt { font-variant-numeric: lining-nums proportional-nums; }
+.plans--4 .plan { padding: var(--space-lg); row-gap: var(--space-sm); }
+.plans--4 .plan-price .amt { font-size: var(--text-section); }
+.trial { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto; grid-row: auto; align-items: center; column-gap: var(--space-2xl); row-gap: var(--space-xs); padding: var(--space-xl); }
+.trial .plan-price, .trial .btn { margin-top: 0; }
+.trial .plan-note { grid-column: 2; grid-row: 2; margin-top: 0; }
+
+.brackets-h { margin-top: var(--space-3xl); font-size: var(--text-title); }
+.brackets-h + .plans { margin-top: var(--space-lg); }
+@media (max-width: 60rem) { .trial { grid-template-columns: minmax(0, 1fr); } .trial .plan-note, .trial .btn { grid-column: 1; grid-row: auto; } }
+.pr-cta { margin-top: var(--space-lg); }
+.pr-cta .btn { width: auto; padding-inline: var(--space-2xl); }
+.pr-includes { margin-top: var(--space-xl); font-weight: var(--weight-mid); color: var(--color-ink); }
+.pr-enterprise { margin-top: var(--space-sm); color: var(--color-ink-2); }
+.pr-enterprise b { color: var(--color-ink); }
+.plans--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--space-md); }
+.plans--5 { grid-template-rows: repeat(4, auto); }
+.plans--5 .plan { padding: var(--space-md) var(--space-lg); grid-row: span 4; }
+.plans--5 .plan-price { flex-wrap: wrap; column-gap: var(--space-2xs); }
+.plans--5 .plan-price .was { font: var(--display-weight) var(--text-title)/1 var(--font-display); color: var(--color-muted); text-decoration-thickness: 2px; }
+.plans--5 .plan-price .per { flex-basis: 100%; font-size: var(--text-sm); }
+.plans--5 .plan-price .amt { font-size: clamp(1.75rem, 2.4vw, 2.5rem); }
+@media (max-width: 75rem) { .plans--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .plans--4 { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Dopplr home"><img src="public/assets/logos/dopplr-mark.png" alt="" width="54" height="42" />dopplr</a>
+    <div class="nav-links" id="nav-links">
+      <a href="dresswear.html">Dresswear</a>
+      <a href="innerwear.html">Innerwear</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html" aria-current="page">Pricing</a>
+      <a href="results.html">Results</a>
+      <a href="faq.html">FAQ</a>
+      <a href="expert-corner.html">Expert corner</a>
+      <a class="m-only" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+<main id="top">
+  <section class="pr-hero">
+    <div class="wrap pr-hero__grid">
+      <div class="pr-head">
+        <h1>Start with a trial. Then pick a bracket for the year.</h1>
+        <p>Start with a 2-month trial on the styles you pick, at $50 per SKU, and see the results on your own product pages. Then pick a bracket for the number of SKUs you put live in a year, and pay per drop as each batch goes live.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <article class="plan plan--featured trial">
+        <div class="trial__head">
+          <div class="plan-top"><h2 class="plan-name">Trial</h2></div>
+          <p class="plan-for">Pick your styles. Live for 2 months, to show the results.</p>
+        </div>
+        <div class="plan-price"><span class="amt">$50</span><span class="per">/ SKU</span></div>
+      </article>
+      <h2 class="brackets-h">Then pick a bracket for the year.</h2>
+      <div class="plans plans--4 plans--5">
+        <article class="plan">
+          <div class="plan-top"><h2 class="plan-name">Starter</h2><span class="plan-badge">Annual deal</span></div>
+          <p class="plan-for">Up to 50 SKUs a year.</p>
+          <div class="plan-price"><s class="was">$250</s><span class="amt">$208</span><span class="per">/mo, billed yearly</span></div>
+          <p class="plan-note">$2,500 a year, $50 per SKU, paid per drop</p>
+        </article>
+        <article class="plan">
+          <div class="plan-top"><h2 class="plan-name">Growth</h2><span class="plan-badge">Annual deal</span></div>
+          <p class="plan-for">Up to 100 SKUs a year.</p>
+          <div class="plan-price"><s class="was">$500</s><span class="amt">$417</span><span class="per">/mo, billed yearly</span></div>
+          <p class="plan-note">$5,000 a year, $50 per SKU, paid per drop</p>
+        </article>
+        <article class="plan">
+          <div class="plan-top"><h2 class="plan-name">Scale</h2><span class="plan-badge">Annual deal</span></div>
+          <p class="plan-for">Up to 250 SKUs a year.</p>
+          <div class="plan-price"><s class="was">$1,125</s><span class="amt">$938</span><span class="per">/mo, billed yearly</span></div>
+          <p class="plan-note">$11,250 a year, $45 per SKU, paid per drop</p>
+        </article>
+        <article class="plan">
+          <div class="plan-top"><h2 class="plan-name">Pro</h2><span class="plan-badge">Annual deal</span></div>
+          <p class="plan-for">Up to 500 SKUs a year.</p>
+          <div class="plan-price"><s class="was">$2,000</s><span class="amt">$1,667</span><span class="per">/mo, billed yearly</span></div>
+          <p class="plan-note">$20,000 a year, $40 per SKU, paid per drop</p>
+        </article>
+        <article class="plan">
+          <div class="plan-top"><h2 class="plan-name">Enterprise</h2></div>
+          <p class="plan-for">More than 500 SKUs a year.</p>
+          <div class="plan-price"><span class="amt">Custom</span></div>
+          <p class="plan-note">Rate set with you, paid per drop</p>
+        </article>
+      </div>
+      <p class="pr-includes">Every plan includes reporting on engagement, conversion and returns. You pay per drop, as each batch of SKUs goes live.</p>
+      <div class="pr-cta"><a class="btn btn-accent" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a></div>
+      <p class="pr-foot">All prices in USD.</p>
+    </div>
+  </section>
+
+  <section class="block" id="pricing-faq">
+    <div class="wrap pf-grid">
+      <div class="section-head">
+        <h2>Common questions about cost.</h2>
+      </div>
+      <div>
+        <div class="faq-list">
+          <details><summary>How does the trial work?</summary><p>You pick your styles. We model them at $50 per SKU and put them live on your product pages for 2 months. We measure engagement, conversion and returns against criteria you set before launch, so you can see the results before you pick a bracket.</p></details>
+          <details><summary>How do the brackets work?</summary><p>After the trial, pick the bracket for the number of SKUs you expect to put live in a year: up to 50, 100, 250 or 500. Each SKU counts once, when it goes live. Over 500, Enterprise pricing is set with you.</p></details>
+          <details><summary>What is pay per drop?</summary><p>You pick a bracket for the year, and you don&#8217;t pay the whole year up front. You pay for each batch of SKUs when we hand it over, at your bracket&#8217;s rate: $50 per SKU on Starter and Growth, $45 on Scale and $40 on Pro. At the end of the year, the rate is settled to the bracket you actually reached.</p></details>
+          <details><summary>What do you need from us?</summary><p>If your product pages allow bots, we gather your catalog images, size charts and model images ourselves. If they don&#8217;t, we need you to send them. On Shopify, our app does this for you. No 3D files, no new photoshoot.</p></details>
+          <details><summary>How do we judge whether it works?</summary><p>Against success criteria you set before launch, on engagement, conversion and returns. See <a href="results.html">what other brands have seen</a>.</p></details>
+        </div>
+        <p class="pr-foot">More questions? <a href="faq.html">See the full FAQ</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div class="contact-inner">
+          <div>
+            <h2>Talk to us.</h2>
+            <p>Tell us your category and send one style. We’ll show it on your shoppers’ body shapes before you commit to anything.</p>
+          </div>
+          <dl class="cmeta">
+            <div class="row"><dt class="k">US support and sales</dt><dd class="v">Monday to Friday, 9:00am to 6:00pm ET</dd></div>
+            <div class="row"><dt class="k">Email</dt><dd class="v"><a href="mailto:sresht@highstreet3d.co">sresht@highstreet3d.co</a></dd></div>
+            <div class="row"><dt class="k">Presence</dt><dd class="v">US HQ, Edison, NJ</dd></div>
+            <div class="cbook"><a class="btn btn-accent" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a call</a></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="Dopplr home"><img src="public/assets/logos/dopplr-mark.png" alt="" width="54" height="42" />dopplr</a>
+      <p>Category-specific try-on for innerwear and dresswear: measurements only, no photos, no camera.</p>
+      <div class="foot-backers">
+        <img src="public/assets/logos/cornerstone.png" alt="Cornerstone Ventures" width="1200" height="600" loading="lazy" />
+        <img src="public/assets/logos/batvc.jpg" alt="BAT VC" width="200" height="200" loading="lazy" />
+        <img src="public/assets/logos/flipkart.svg" alt="Flipkart Ventures" width="1200" height="800" loading="lazy" />
+        <img src="public/assets/logos/fef.png" alt="Fashion Entrepreneur Fund" width="300" height="168" loading="lazy" />
+      </div>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Categories</h3>
+      <a href="dresswear.html">Dresswear</a>
+      <a href="innerwear.html">Innerwear</a>
+      <a href="compare.html">Dopplr vs AI try-on</a>
+      <a href="hem-length-by-height.html">Guide: hem length by height</a>
+      <a href="dress-body-shapes.html">Guide: dresses on body shapes</a>
+      <a href="expert-corner.html">Expert corner</a>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Company</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="results.html">Results</a>
+      <a href="faq.html">FAQ</a>
+      <a href="security.html">Security &amp; Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="studios.html">For studios</a>
+      <a href="partners.html">Partners</a>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Get started</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>Highstreet 3D, Inc., a Delaware C-Corp. US HQ Edison, NJ, and Bengaluru, IN.</span>
+    <span>© 2026 Dopplr</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var tg=document.querySelector(".nav-toggle"), links=document.getElementById("nav-links");
+  if(tg&&links) tg.addEventListener("click",function(){ var o=links.classList.toggle("open"); tg.setAttribute("aria-expanded",String(o)); });
+})();
+</script>
+<script src="public/js/site.js" defer></script>
+<script src="public/js/ask.js" defer></script>
+</body>
+</html>

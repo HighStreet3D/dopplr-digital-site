@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dopplr - Try-on for dresswear and innerwear brands on Shopify</title>
+<meta name="description" content="Dopplr shows each shopper your bra or dress on her own body shape and size, on the product page. Live on Shopify. No photos, no camera." />
+<link rel="canonical" href="https://dopplr.digital/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Dopplr" />
+<meta property="og:title" content="Dopplr - Category-specific try-on for dresswear and innerwear" />
+<meta property="og:description" content="Try-on built for the category: bras by bust shape, dresses by height and body shape. Measurements only, no photos." />
+<meta property="og:url" content="https://dopplr.digital/" />
+<meta property="og:image" content="https://dopplr.digital/public/assets/og/dopplr-og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://dopplr.digital/#org", "name": "Dopplr", "legalName": "Highstreet 3D, Inc.", "url": "https://dopplr.digital/", "logo": "https://dopplr.digital/public/assets/logos/dopplr-mark.png", "email": "sresht@highstreet3d.co", "alternateName": ["Dopplr Digital", "Dopplr by Highstreet 3D"], "description": "Dopplr is try-on software for fashion ecommerce product pages, built per category: bras by bust shape, dresses by body shape, build and height. Not related to the former travel app of the same name.", "address": {"@type": "PostalAddress", "addressLocality": "Edison", "addressRegion": "NJ", "addressCountry": "US"}, "sameAs": ["https://highstreet3d.co/"], "knowsAbout": ["virtual try-on", "dress hem length by height", "body shape fit", "bra fit", "ecommerce returns", "product data for AI shopping assistants"]}, {"@type": "WebSite", "@id": "https://dopplr.digital/#website", "url": "https://dopplr.digital/", "name": "Dopplr", "publisher": {"@id": "https://dopplr.digital/#org"}}, {"@type": "SoftwareApplication", "@id": "https://dopplr.digital/#software", "name": "Dopplr", "applicationCategory": "BusinessApplication", "operatingSystem": "Web (Shopify app, Salesforce Commerce Cloud, JS embed)", "publisher": {"@id": "https://dopplr.digital/#org"}, "url": "https://dopplr.digital/", "description": "Shows each shopper how a specific bra or dress fits her own body shape and size on the product page, from a few measurements, with no photos or camera.", "offers": [{"@type": "Offer", "name": "Trial", "price": "50", "priceCurrency": "USD", "description": "2-month trial, per SKU, on the styles you pick"}, {"@type": "Offer", "name": "Starter (yearly)", "price": "2500", "priceCurrency": "USD", "description": "Up to 50 SKUs a year, paid per drop"}, {"@type": "Offer", "name": "Growth (yearly)", "price": "5000", "priceCurrency": "USD", "description": "Up to 100 SKUs a year, paid per drop"}, {"@type": "Offer", "name": "Scale (yearly)", "price": "11250", "priceCurrency": "USD", "description": "Up to 250 SKUs a year, paid per drop"}, {"@type": "Offer", "name": "Pro (yearly)", "price": "20000", "priceCurrency": "USD", "description": "Up to 500 SKUs a year, paid per drop"}]}]}
+</script>
+<link rel="icon" href="public/assets/logos/dopplr-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="public/css/site.css" />
+<style>
+/* Hallmark · page: / · shape: Product Stage · hero: Stage (text on 5 columns, the two renders on 7) · sections: Hero (bra and dress renders) · Categories (two category columns, each led by its render) · Table (what each category's try-on answers) · Rows (the three layers) · Close card · Footer */
+/* Hallmark · reworded "The same three layers. Specified for each category." from h2 to the lead line under "One platform underneath" · 54 named the eyebrow over a figurative head */
+/* Hallmark · reworded the two category heads and every apostrophe to curly quotes · F1; dropped the eyebrows "Why per category" and "Talk to sales" · 54, each heading already says it */
+/* hero: Stage */
+.home-hero { padding-block: var(--space-xl) var(--space-lg); min-height: calc(100svh - 73px); display: grid; align-items: center; }
+.home-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; }
+.home-hero h1 { font-size: var(--text-display-s); max-width: 18ch; }
+.home-hero .subhead { margin-top: var(--space-lg); max-width: 46ch; font-size: var(--text-lead); }
+.home-hero .cta-row { margin-top: var(--space-lg); }
+.home-hero .support { margin-top: var(--space-md); }
+.home-hero__visual { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.home-hero__visual .frame { margin: 0; }
+.frame__img { position: relative; aspect-ratio: 2 / 3; max-height: 66svh; border-radius: var(--radius-media); overflow: hidden; background: var(--color-paper-3); }
+.frame__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; border-radius: inherit; }
+.frame figcaption, .home-hero__visual > figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.home-hero__visual > figcaption { grid-column: 1 / -1; margin-top: 0; }
+.status { font-weight: var(--weight-mid); color: var(--color-ink); }
+.home-hero__trust { grid-column: 1; }
+.trust { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-xl); margin-top: var(--space-xl); }
+.trust__group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+.trust img { height: 36px; width: auto; }
+.trust img.logo-enamor { height: 24px; }
+@media (prefers-color-scheme: dark) { .trust img { filter: grayscale(1) invert(1); } }
+@media (max-width: 60rem) { .home-hero { min-height: 0; } .home-hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
+
+/* categories: two columns, each led by its render */
+.cats__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+.cat { display: flex; flex-direction: column; gap: var(--space-lg); color: inherit; border-radius: var(--radius-card); }
+.cat:hover { text-decoration: none; }
+.cat:hover h2 { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.cat:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; }
+.cat-fig { position: relative; margin: 0; aspect-ratio: 16 / 10; border-radius: var(--radius-media); overflow: hidden; background: var(--color-paper-3); }
+.cat-fig > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.cat-fig--set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xs); background: var(--color-paper-2); }
+.cat-fig--set > img { position: static; inset: auto; width: 100%; height: 100%; min-width: 0; object-fit: cover; object-position: 50% 100%; }
+.cat-fig figcaption { position: absolute; left: var(--space-md); bottom: var(--space-md); z-index: 2; padding: var(--space-2xs) var(--space-sm); border-radius: 8px; background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); }
+.cat h2 { font-size: var(--text-title); max-width: 24ch; }
+.cat h2 { font-size: clamp(1.5rem, 1.2vw + 1rem, 2.25rem); }
+.cat p { color: var(--color-ink-2); max-width: 56ch; }
+.cat-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--color-rule-2); padding-top: var(--space-md); }
+.cat-proof > div { padding: 0 var(--space-md); border-left: 1px solid var(--color-rule); }
+.cat-proof > div:first-child { padding-left: 0; border-left: 0; }
+.cat-proof .n { display: block; font: var(--display-weight) var(--text-2xl)/1 var(--font-display); letter-spacing: -0.03em; }
+.cat-proof .l { display: block; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); line-height: 1.4; }
+.cat-proof i { font-style: normal; color: var(--color-muted); }
+.cat-asks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule-2); }
+.cat-asks li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-rule); color: var(--color-ink-2); }
+.cat-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: auto; }
+.cat-trust { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.cat-trust img { height: 20px; width: auto; }
+.cat-trust img.logo-enamor { height: 14px; }
+@media (prefers-color-scheme: dark) { .cat-trust img { filter: grayscale(1) invert(1); } }
+.cat-go { font-weight: var(--weight-mid); color: var(--color-accent-text); }
+.cat-note { font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 60rem) { .cats__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xl); } }
+@media (max-width: 40rem) { .cat-proof { grid-template-columns: minmax(0, 1fr); } .cat-proof > div { padding: var(--space-sm) 0; border-left: 0; border-top: 1px solid var(--color-rule); } .cat-proof > div:first-child { border-top: 0; } }
+
+/* why: a real table */
+.qtable { width: 100%; border-collapse: collapse; }
+.qtable th, .qtable td { padding: var(--space-md) var(--space-lg) var(--space-md) 0; border-bottom: 1px solid var(--color-rule-2); text-align: left; vertical-align: top; }
+.qtable thead th { font-size: var(--text-sm); font-weight: var(--weight-mid); color: var(--color-ink); border-bottom-color: var(--color-ink); }
+.qtable tbody th { width: 28%; font-weight: var(--weight-mid); color: var(--color-ink); }
+.qtable td { color: var(--color-ink-2); width: 36%; }
+@media (max-width: 40rem) {
+  .qtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .qtable tr { display: grid; gap: var(--space-2xs); padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule-2); }
+  .qtable th, .qtable td, .qtable tbody th, .qtable td { width: auto; padding: 0; border: 0; }
+  .qtable td::before { content: attr(data-label) ": "; font-weight: var(--weight-mid); color: var(--color-ink); }
+}
+
+/* platform: the three layers as three columns */
+.platform .layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); border-top: 0; }
+.platform .layer { grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-md); padding: var(--space-lg) 0 0; border-bottom: 0; border-top: 2px solid var(--color-ink); }
+.platform .layer .num { font-size: var(--text-display-s); }
+@media (max-width: 60rem) { .platform .layers { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Dopplr home"><img src="public/assets/logos/dopplr-mark.png" alt="" width="54" height="42" />dopplr</a>
+    <div class="nav-links" id="nav-links">
+      <a href="dresswear.html">Dresswear</a>
+      <a href="innerwear.html">Innerwear</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="results.html">Results</a>
+      <a href="faq.html">FAQ</a>
+      <a href="expert-corner.html">Expert corner</a>
+      <a class="m-only" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+<main id="top">
+  <section class="hub-hero home-hero" id="hero">
+    <div class="wrap home-hero__grid">
+      <div>
+        <h1>Show every shopper how it fits her, before she buys.</h1>
+        <p class="subhead">Dopplr puts your dress or bra on her own body shape and size, right on the product page, from a few measurements she already knows. At Enamor, first-time buyers converted 19% more because of our experience.</p>
+        <div class="cta-row">
+          <a class="btn btn-accent" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+          <a class="btn btn-ghost" href="#categories">See it on a dress or a bra</a>
+        </div>
+        <ul class="support">
+          <li>Try-on for dresswear and innerwear brands.</li>
+          <li><b>Live on Shopify.</b></li>
+          <li><b>No photos, no camera.</b></li>
+          <li>Measurements only.</li>
+        </ul>
+        <div class="hub-trust trust home-hero__trust">
+          <div class="ht-group trust__group"><span class="ht-label">Live with</span><img src="public/assets/logos/jockey.webp" alt="Jockey" width="300" height="167" /><img class="logo-enamor" src="public/assets/logos/enamor.png" alt="Enamor" width="180" height="40" /></div>
+          <div class="ht-group trust__group"><span class="ht-label">Backed by</span><img src="public/assets/logos/cornerstone.png" alt="Cornerstone Ventures" width="1200" height="600" /><img src="public/assets/logos/batvc.jpg" alt="BAT VC" width="200" height="200" /><img src="public/assets/logos/flipkart.svg" alt="Flipkart Ventures" width="1200" height="800" /><img src="public/assets/logos/fef.png" alt="Fashion Entrepreneur Fund" width="300" height="168" /></div>
+        </div>
+      </div>
+      <figure class="home-hero__visual">
+        <figure class="frame">
+          <div class="frame__img"><img src="public/assets/dress2/fleur_hero.webp" alt="A cape-shoulder maxi dress in chocolate brown, turning on a Dopplr body" width="720" height="1280" style="object-position: 50% 10%" /></div>
+          <figcaption><span class="status">Dresswear.</span> Our flagship. <span class="measure">360°</span> turn.</figcaption>
+        </figure>
+        <figure class="frame">
+          <div class="frame__img"><img src="public/assets/turntable/mi10_card.webp" alt="A Jockey sports bra rendered on a round 34C body" width="960" height="540" fetchpriority="high" style="object-position: 50% 40%" /></div>
+          <figcaption><span class="status">Innerwear.</span> Live. Round <span class="measure">34C</span> body.</figcaption>
+        </figure>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cats" id="categories">
+    <div class="wrap cats__grid">
+      <a class="cat" href="dresswear.html">
+        <figure class="cat-fig cat-fig--set">
+          <img src="public/assets/dress2/hourglass_16_163.webp" alt="A strapless maxi on a 163 cm body: the hem pools on the floor" width="540" height="960" loading="lazy" />
+          <img src="public/assets/dress2/hourglass_16_170.webp" alt="The same dress on a 170 cm body: the hem grazes the floor" width="540" height="960" loading="lazy" />
+          <img src="public/assets/dress2/hourglass_16_178.webp" alt="The same dress on a 178 cm body: the hem ends at the ankle" width="540" height="960" loading="lazy" />
+          <figcaption>Dresswear, our flagship</figcaption>
+        </figure>
+        <h2>“Where will the hem land on me?”</h2>
+        <p>A dress is shot on one model at one height. Dopplr renders the same dress on her body shape and at her height, so she sees whether the hem pools, grazes the floor or ends at her ankle, and how the cut sits on her shape.</p>
+        <ul class="cat-asks">
+          <li>Hem position by height, 163 to 178 cm</li>
+          <li>Bodice and flare by body shape</li>
+          <li>How it drapes on her hips</li>
+          <li>Who it suits, written as product data AI chat can find</li>
+        </ul>
+        <div class="cat-foot">
+          <span class="cat-trust">Try it: four shapes, three heights</span>
+          <span class="cat-go">See the hem demo</span>
+        </div>
+      </a>
+      <a class="cat" href="innerwear.html">
+        <figure class="cat-fig">
+          <img src="public/assets/turntable/MI10_Round_C34_grid_gym/frame_060_close_eye.webp" alt="The same Jockey sports bra on a round 34C body, turned to the side" width="1920" height="1080" loading="lazy" />
+          <figcaption>Innerwear, live</figcaption>
+        </figure>
+        <h2>“Will this 34C fit my shape?”</h2>
+        <p>Two bras labelled 34C can fit completely differently. Dopplr models the band, cup, wire, coverage and fabric of each style against her measurements and bust shape, and shows how that specific bra sits on her.</p>
+        <div class="cat-proof">
+          <div><span class="n">20%</span><span class="l">of shoppers engaged</span></div>
+          <div><span class="n">19%</span><span class="l">higher first-time-shopper conversion</span></div>
+          <div><span class="n">17%</span><span class="l">fewer returns</span></div>
+        </div>
+        <div class="cat-foot">
+          <span class="cat-trust">Trusted by <img src="public/assets/logos/jockey.webp" alt="Jockey" width="300" height="167" /><img class="logo-enamor" src="public/assets/logos/enamor.png" alt="Enamor" width="180" height="40" /></span>
+          <span class="cat-go">Explore innerwear</span>
+        </div>
+        <span class="cat-note">Figures from the Enamor (Modenik) deployment.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Fit fails differently in every category. So the try-on has to know the category.</h2>
+      </div>
+      <table class="qtable" aria-label="What each category's try-on has to answer">
+        <thead>
+          <tr><th scope="col"><span class="visually-hidden">Question</span></th><th scope="col">Dresswear</th><th scope="col">Innerwear</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">The shopper’s question</th><td data-label="Dresswear">Is this a midi or a maxi on me? Where does the waist sit?</td><td data-label="Innerwear">Will this cup fit my shape, and is the band right?</td></tr>
+          <tr><th scope="row">What the garment model needs</th><td data-label="Dresswear">Length from shoulder, waist position, drape, tier and seam placement</td><td data-label="Innerwear">Band, cup depth, wire, coverage, padding, fabric stretch</td></tr>
+          <tr><th scope="row">What the shopper gives</th><td data-label="Dresswear">Height, body shape and build</td><td data-label="Innerwear">Underbust, overbust and bust shape</td></tr>
+          <tr><th scope="row">What she sees</th><td data-label="Dresswear">The dress on her shape at her height, with the hem marked</td><td data-label="Innerwear">The bra on a body built to her measurements, with the fit answer</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="how platform" id="platform">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>One platform underneath</h2>
+        <p class="lead">The same three layers. Specified for each category.</p>
+      </div>
+      <ol class="layers">
+        <li class="layer"><span class="num" aria-hidden="true">1</span><div><h3>The fit engine</h3><p>Every garment is specified before it goes live, with the attributes its category depends on. Every shopper is specified by her own measurements. The fit answer is computed from the two.</p></div></li>
+        <li class="layer"><span class="num" aria-hidden="true">2</span><div><h3>The fit conversation</h3><p>She asks in her own words, and the answer is about her body and that exact style, not a size chart.</p></div></li>
+        <li class="layer"><span class="num" aria-hidden="true">3</span><div><h3>The fit visualization</h3><p>The answer is shown on a 3D body built to her measurements, as a turntable she can spin.</p></div></li>
+      </ol>
+      <p class="installs">Installs on <b>Shopify</b>, <b>Salesforce Commerce Cloud</b>, or any product page via a lightweight JS embed.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div class="contact-inner">
+          <div>
+            <h2>Talk to us.</h2>
+            <p>Tell us your category and send one style. We’ll show it on your shoppers’ body shapes before you commit to anything.</p>
+          </div>
+          <dl class="cmeta">
+            <div class="row"><dt class="k">US support and sales</dt><dd class="v">Monday to Friday, 9:00am to 6:00pm ET</dd></div>
+            <div class="row"><dt class="k">Email</dt><dd class="v"><a href="mailto:sresht@highstreet3d.co">sresht@highstreet3d.co</a></dd></div>
+            <div class="row"><dt class="k">Presence</dt><dd class="v">US HQ, Edison, NJ</dd></div>
+            <div class="cbook"><a class="btn btn-accent" href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a call</a></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="Dopplr home"><img src="public/assets/logos/dopplr-mark.png" alt="" width="54" height="42" />dopplr</a>
+      <p>Category-specific try-on for dresswear and innerwear: measurements only, no photos, no camera.</p>
+      <div class="foot-backers">
+        <img src="public/assets/logos/cornerstone.png" alt="Cornerstone Ventures" width="1200" height="600" loading="lazy" />
+        <img src="public/assets/logos/batvc.jpg" alt="BAT VC" width="200" height="200" loading="lazy" />
+        <img src="public/assets/logos/flipkart.svg" alt="Flipkart Ventures" width="1200" height="800" loading="lazy" />
+        <img src="public/assets/logos/fef.png" alt="Fashion Entrepreneur Fund" width="300" height="168" loading="lazy" />
+      </div>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Categories</h3>
+      <a href="dresswear.html">Dresswear</a>
+      <a href="innerwear.html">Innerwear</a>
+      <a href="compare.html">Dopplr vs AI try-on</a>
+      <a href="hem-length-by-height.html">Guide: hem length by height</a>
+      <a href="dress-body-shapes.html">Guide: dresses on body shapes</a>
+      <a href="expert-corner.html">Expert corner</a>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Company</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="results.html">Results</a>
+      <a href="faq.html">FAQ</a>
+      <a href="security.html">Security &amp; Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="studios.html">For studios</a>
+      <a href="partners.html">Partners</a>
+    </div>
+    <div class="foot-col">
+      <h3 class="fh">Get started</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="https://calendar.app.google/67bdHT71dR5V6fka7" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>Highstreet 3D, Inc., a Delaware C-Corp. US HQ Edison, NJ, and Bengaluru, IN.</span>
+    <span>© 2026 Dopplr</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var tg=document.querySelector(".nav-toggle"), links=document.getElementById("nav-links");
+  if(tg&&links) tg.addEventListener("click",function(){ var o=links.classList.toggle("open"); tg.setAttribute("aria-expanded",String(o)); });
+})();
+</script>
+<script src="public/js/site.js" defer></script>
+<script src="public/js/ask.js" defer></script>
+</body>
+</html>
